@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /docs/
+Disallow: /tests/
 Sitemap: https://gregory.work/sitemap.xml

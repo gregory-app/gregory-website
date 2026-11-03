@@ -85,8 +85,17 @@ a:hover { text-decoration: underline; }
   mask-image: radial-gradient(64% 58% at 74% 34%, #000, transparent 72%);
 }
 
-header { position: sticky; top: 0; z-index: 20; background: rgba(7,7,8,.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); transition: background-color .3s ease, box-shadow .3s ease; }
+/* In Chromium the floating glass bends what is behind its rim: lens.js sets --lg-lens to one SVG filter,
+   alone in backdrop-filter; elsewhere the blur stays. With its lens on, the glass thins so the bent rim
+   shows, and the frost (--lens-frost) keeps the words on it legible. */
+header { position: sticky; top: 0; z-index: 20; background: rgba(7,7,8,.4); --lens-frost: 14; --lens-edge: bottom; -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: var(--lg-lens, blur(16px) saturate(1.4)); transition: background-color .3s ease, box-shadow .3s ease; }
 header.scrolled { background: rgba(7,7,8,.74); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+@media (prefers-reduced-transparency: no-preference) {
+  header[data-lens] { background: rgba(7,7,8,.3); }
+  header.scrolled[data-lens] { background: rgba(7,7,8,.55); }
+}
+/* the header is a bar; glass placed in it is not, so its edge does not pass down */
+@property --lens-edge { syntax: "*"; inherits: false; }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.03em; }
 .brand:hover { text-decoration: none; }
@@ -108,7 +117,7 @@ header.scrolled { background: rgba(7,7,8,.74); box-shadow: 0 1px 0 rgba(255,255,
 .btn:hover { text-decoration: none; }
 .btn.ghost {
   color: var(--ink); background: var(--lens); box-shadow: var(--lens-rim);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  --lens-frost: 8; -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: var(--lg-lens, blur(16px) saturate(1.5));
 }
 /* Hover only where a pointer hovers: a tapped button on a phone must not stay lifted. The bead keeps its rim under the glow. */
 @media (hover: hover) and (pointer: fine) {
@@ -143,7 +152,7 @@ header.scrolled { background: rgba(7,7,8,.74); box-shadow: 0 1px 0 rgba(255,255,
   display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 11px; border-radius: 999px;
   font-size: 12px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
   background: rgba(255,255,255,.06); box-shadow: var(--island-rim);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  --lens-frost: 8; -webkit-backdrop-filter: blur(12px); backdrop-filter: var(--lg-lens, blur(12px));
 }
 .badge .spark { font-size: 13px; letter-spacing: 0; }
 
@@ -188,12 +197,16 @@ h1 em { display: inline-block; font-style: normal; color: var(--accent); transfo
 .chips { position: absolute; z-index: 3; left: -250px; bottom: 28px; display: grid; pointer-events: none; }
 .chip {
   grid-area: 1 / 1; position: relative; isolation: isolate; width: 262px; padding: 14px 16px 15px; border-radius: 18px;
-  background: rgba(22,22,27,.8); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  background: rgba(22,22,27,.8); --lens-frost: 14; -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: var(--lg-lens, blur(18px) saturate(1.6));
   box-shadow: var(--island-rim), 0 34px 70px -26px rgba(0,0,0,.95);
   opacity: 0; transform: translate3d(0, 16px, 0) scale(.96); pointer-events: none;
   transition: opacity .45s ease, transform .8s var(--ease);
 }
 .chip.on { opacity: 1; transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0); }
+/* the chips float over the pane's shot only on a wide screen; on a phone they sit under it, on the page */
+@media (min-width: 901px) and (prefers-reduced-transparency: no-preference) {
+  .chip[data-lens] { background: rgba(22,22,27,.55); }
+}
 .chip-k { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--faint); }
 .chip-big { margin-top: 2px; font-size: 32px; font-weight: 650; letter-spacing: -0.045em; line-height: 1.12; font-variant-numeric: tabular-nums; }
 .chip-line { margin-top: 6px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; }

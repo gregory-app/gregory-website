@@ -47,15 +47,34 @@ pill or a door's pill settles (`scale(.97)`) and the lens glows from inside, in
 0.12s; hover lifts a button or a card only where a pointer hovers. Cards keep
 their face, with no glass, and take a line of light along their top and left;
 form fields stay plain. This pass adds no light that follows the pointer inside
-a button, no colour that moves, and no `saturate()` above 1.6. Refraction, glass
-that bends what is behind it as on iOS and apple.com, is wanted and not built
-yet: in the app, Chrome drew the lens in the wrong box on sticky and fixed glass
-(this site's header is sticky), so it waits for a recipe proven there.
+a button, no colour that moves, and no `saturate()` above 1.6.
+
+**The lens** (`lens.js`, ported from the app's `liquidGlass.ts`): in Chromium the
+glass that floats over the page (the sticky header, the hero's chips, the badges,
+the ghost buttons) bends what is behind its rim, as on iOS and apple.com. Each gets
+one SVG filter drawn to its size, from a map of its rounded rectangle: near the rim
+the backdrop is read from further in and stays sharp, the middle frosts
+(`--lens-frost`), the colour lifts (`saturate` 1.6). The filter stands alone in
+`backdrop-filter` (`var(--lg-lens, <the blur>)`): Chrome drops a `url()` chained with
+`blur()` or `saturate()`, and markup parsed as HTML makes no SVG filter, so it is built
+with `createElementNS`. The header spans the window, so only its bottom edge bends
+(`--lens-edge: bottom`, which does not pass to what the header holds); the nav
+capsule inside it has none, since the header's own backdrop is its backdrop root.
+While lensed (`[data-lens]`) the header, and the chips where they float over the
+pane's shot (above 900px), thin their fill so the bent rim shows. While a piece
+resizes it keeps the blur, and gets its lens 150 ms after it holds still; only the
+band-deep ring of each map is worked out. A person who asks for less transparency
+gets the blur at once, and the lens back when they stop asking. Safari and Firefox
+read no SVG filter there and should keep the blur (not yet seen). The lens reads at
+once over words and photos, and barely over the dark hero. Tests, run by hand (the
+deploy runs none): `node --test tests/*.test.js`.
 
 Before and after, dark, at 1440 and 390, with the parts at 3x, all under reduced
-motion so the hero holds one frame: `docs/evidence/site-glass-2026-11-03-*.png`. Pages publishes `docs/` with the rest
-of the root; `robots.txt` keeps crawlers out of it. Not yet seen: Safari, a real
-finger on a phone, and forced colours.
+motion so the hero holds one frame, and the lens off and on in one frame:
+`docs/evidence/site-glass-2026-11-03-*.png`. Pages publishes `docs/` and `tests/`
+with the rest of the root; `robots.txt` keeps crawlers out of both. Not yet seen:
+Safari, a real finger on a phone, a slow phone's scroll under the lensed header,
+and forced colours.
 
 Served by GitHub Pages at https://gregory.work (custom domain via `CNAME`).
 
