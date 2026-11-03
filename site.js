@@ -4,6 +4,9 @@
   function run(f) { try { f(); } catch (e) { if (window.console) console.error(e); } }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
+  // iOS Safari applies :active only once a touch listener exists: let a button or a tab settle under the finger.
+  document.addEventListener("touchstart", function () {}, { passive: true });
+
   // Reveal on scroll. Without an observer, everything is shown at once.
   run(function () {
     var els = document.querySelectorAll(".reveal");

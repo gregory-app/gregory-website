@@ -35,6 +35,28 @@ pane harness's own: Inputs!B3 4.99, B4 2.1, B5 12.0%, Cash 66,082 and +120
 for 1% on price. The "Enforced in code" terminal names real tests in
 `gregory-app/gregory`'s `tests/architecture`. Rename one there, and rename it here.
 
+**The glass** is the web app's liquid glass (3 November 2026, recorded in
+`gregory-app/gregory` at `docs/decisions/2026-11-03-the-glass-catches-the-light.md`),
+in its dark values: the tokens at the top of `site.css`. Islands (the nav
+capsule, the badges, the hero's chips) and lenses (the ghost buttons, the lit nav
+link, the lit tab pill) draw a crisp line of light along their top and a 1.5px
+ring at the rim, bright where the light enters at the top left and where it
+leaves at the bottom right (`--specular`, masked to the edge, under the words).
+The white pills are beads, shaded low inside. Under the finger a button, a tab
+pill or a door's pill settles (`scale(.97)`) and the lens glows from inside, in
+0.12s; hover lifts a button or a card only where a pointer hovers. Cards keep
+their face, with no glass, and take a line of light along their top and left;
+form fields stay plain. This pass adds no light that follows the pointer inside
+a button, no colour that moves, and no `saturate()` above 1.6. Refraction, glass
+that bends what is behind it as on iOS and apple.com, is wanted and not built
+yet: in the app, Chrome drew the lens in the wrong box on sticky and fixed glass
+(this site's header is sticky), so it waits for a recipe proven there.
+
+Before and after, dark, at 1440 and 390, with the parts at 3x, all under reduced
+motion so the hero holds one frame: `docs/evidence/site-glass-2026-11-03-*.png`. Pages publishes `docs/` with the rest
+of the root; `robots.txt` keeps crawlers out of it. Not yet seen: Safari, a real
+finger on a phone, and forced colours.
+
 Served by GitHub Pages at https://gregory.work (custom domain via `CNAME`).
 
 **This repo is the source of truth for the pages.** Edit them here and

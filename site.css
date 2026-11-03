@@ -19,6 +19,28 @@
   --ease: cubic-bezier(.16, .85, .16, 1);
   --gut: clamp(20px, 4vw, 48px);
   --max: 1180px;
+  /* Liquid glass, the web app's dark values (3 Nov 2026). An island (the nav, a badge, a chip) floats;
+     a lens (a ghost button, a lit tab) is pressed. Each draws a crisp line of light along its top. */
+  --island-rim: inset 0 1px 0 rgba(255,255,255,.14), inset 0 0 0 1px rgba(255,255,255,.08), inset 0 0 22px rgba(255,255,255,.035), inset 0 -14px 24px -20px rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.5);
+  --lens: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.04) 55%, rgba(255,255,255,.08));
+  /* hover tints under the lens, so it fades: a swap to another gradient would snap */
+  --lens-tint: rgba(255,255,255,.05);
+  /* the rims carry an empty third slot, inset like the press's glow, so the glow can fade:
+     a shadow list whose slots differ in inset does not animate, it switches */
+  --lens-rim: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.09), inset 0 0 14px rgba(255,255,255,0), 0 0 0 1px rgba(0,0,0,.45), 0 6px 14px -8px rgba(0,0,0,.7);
+  --lens-rim-hover: inset 0 1px 0 rgba(255,255,255,.2), inset 0 0 0 1px rgba(255,255,255,.14), inset 0 0 14px rgba(255,255,255,0), 0 0 0 1px rgba(0,0,0,.45), 0 10px 22px -10px rgba(0,0,0,.75);
+  /* under the finger a lens settles and glows from inside */
+  --lens-press: inset 0 1px 0 rgba(255,255,255,.2), inset 0 0 0 1px rgba(255,255,255,.14), inset 0 0 14px rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.45), 0 2px 6px -4px rgba(0,0,0,.6);
+  --press: .12s;
+  --here: rgba(255,255,255,.1);
+  /* the white pill is a bead: shaded low inside, a short lift */
+  --pill-rim: inset 0 -6px 10px -6px rgba(12,13,16,.24);
+  --pill-lift: 0 1px 2px rgba(0,0,0,.4), 0 8px 18px -8px rgba(0,0,0,.7);
+  /* a card keeps its face, with no glass; its rim takes the app's dark card lines of light, top and left
+     (not its inner glow or drop shadow) */
+  --card-rim: inset 0 1px 0 rgba(255,255,255,.1), inset 1px 0 0 rgba(255,255,255,.04), inset 0 0 0 1px var(--hair);
+  /* the rim's light: bright where it enters at the top left, clear by a third, back where it leaves */
+  --specular: linear-gradient(to bottom right, rgba(255,255,255,.5), rgba(255,255,255,0) 32%, rgba(255,255,255,0) 68%, rgba(255,255,255,.22));
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -69,31 +91,58 @@ header.scrolled { background: rgba(7,7,8,.74); box-shadow: 0 1px 0 rgba(255,255,
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.03em; }
 .brand:hover { text-decoration: none; }
 .mark { width: 26px; height: 26px; border-radius: 8px; background: #06775a; color: #fff; display: grid; place-items: center; flex: none; }
-.links { display: flex; gap: 2px; padding: 4px; border-radius: 999px; color: var(--muted); font-size: 14px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-.links a { padding: 6px 13px; border-radius: 999px; transition: color .2s ease, background-color .25s ease; }
+.links { position: relative; isolation: isolate; display: flex; gap: 2px; padding: 4px; border-radius: 999px; color: var(--muted); font-size: 14px; background: rgba(255,255,255,.04); box-shadow: var(--island-rim); }
+.links a { position: relative; isolation: isolate; padding: 6px 13px; border-radius: 999px; transition: color .2s ease, background-color .25s ease, box-shadow .25s ease; }
 .links a:hover { color: var(--ink); text-decoration: none; }
-.links a.on { color: var(--ink); background: rgba(255,255,255,.1); }
+.links a.on { color: var(--ink); background: var(--here); box-shadow: var(--lens-rim); }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
 .progress span { display: block; height: 100%; background: var(--aurora); transform-origin: 0 50%; transform: scaleX(0); }
 
 .btn {
+  position: relative; isolation: isolate;
   display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #0c0d10; border-radius: 999px;
   padding: 11px 18px; font-size: 14px; font-weight: 650; letter-spacing: -0.01em;
+  box-shadow: var(--pill-rim), var(--pill-lift);
   transition: transform .3s var(--ease), box-shadow .35s ease, background-color .25s ease;
 }
-.btn:hover {
-  text-decoration: none; transform: translateY(-1px);
-  box-shadow: -12px 12px 30px -14px rgba(16,185,129,.8), 12px 12px 30px -14px rgba(139,92,246,.8), 0 14px 30px -16px rgba(6,182,212,.9);
+.btn:hover { text-decoration: none; }
+.btn.ghost {
+  color: var(--ink); background: var(--lens); box-shadow: var(--lens-rim);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
 }
-.btn.ghost { background: rgba(255,255,255,.04); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-.btn.ghost:hover { background: rgba(255,255,255,.09); box-shadow: inset 0 0 0 1px rgba(255,255,255,.24); }
+/* Hover only where a pointer hovers: a tapped button on a phone must not stay lifted. The bead keeps its rim under the glow. */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--pill-rim), -12px 12px 30px -14px rgba(16,185,129,.8), 12px 12px 30px -14px rgba(139,92,246,.8), 0 14px 30px -16px rgba(6,182,212,.9);
+  }
+  .btn.ghost:hover { background-color: var(--lens-tint); box-shadow: var(--lens-rim-hover); }
+}
+/* The press: a quick settle onto the page; the bead loses its lift, the lens glows from inside.
+   No grey tap flash over it on a phone (site.js adds the touch listener iOS needs to apply :active). */
+.btn, .show-list [role=tab], a.scene { -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.97); box-shadow: var(--pill-rim); transition-duration: var(--press); }
+.btn.ghost:active { box-shadow: var(--lens-press); }
+
+/* The specular ring: a 1.5px ring masked to the rim of each piece of glass, under its words.
+   Each host is positioned and isolated. The white bead has none: white light on white draws nothing. */
+.links::after, .links a::after, .btn.ghost::after, .badge::after, .chip::after, .show-list [role=tab]::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: var(--specular);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* a nav link or a tab is glass only while lit, so its ring fades in as the place moves */
+.links a::after, .show-list [role=tab]::after { opacity: 0; transition: opacity .25s ease; }
+.links a.on::after, .webshow .show-list [role=tab].on::after { opacity: 1; }
 
 .spark { background: var(--aurora) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 6s linear infinite; }
 @keyframes flow { to { background-position: 200% 0; } }
 .badge {
+  position: relative; isolation: isolate;
   display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px 7px 11px; border-radius: 999px;
   font-size: 12px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
-  background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06); box-shadow: var(--island-rim);
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .badge .spark { font-size: 13px; letter-spacing: 0; }
@@ -138,9 +187,9 @@ h1 em { display: inline-block; font-style: normal; color: var(--accent); transfo
 .stack img.on { opacity: 1; }
 .chips { position: absolute; z-index: 3; left: -250px; bottom: 28px; display: grid; pointer-events: none; }
 .chip {
-  grid-area: 1 / 1; position: relative; width: 262px; padding: 14px 16px 15px; border-radius: 18px;
+  grid-area: 1 / 1; position: relative; isolation: isolate; width: 262px; padding: 14px 16px 15px; border-radius: 18px;
   background: rgba(22,22,27,.8); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.11), 0 34px 70px -26px rgba(0,0,0,.95);
+  box-shadow: var(--island-rim), 0 34px 70px -26px rgba(0,0,0,.95);
   opacity: 0; transform: translate3d(0, 16px, 0) scale(.96); pointer-events: none;
   transition: opacity .45s ease, transform .8s var(--ease);
 }
@@ -201,7 +250,7 @@ h2 { font-weight: 650; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.04e
 .show-cap { display: none; }
 .show-list { position: relative; margin-top: 36px; border-top: 1px solid var(--hair); }
 .show-list [role=tab] {
-  position: relative; display: grid; width: 100%; padding: 17px 0 17px 24px; border: 0; border-bottom: 1px solid var(--hair);
+  position: relative; isolation: isolate; display: grid; width: 100%; padding: 17px 0 17px 24px; border: 0; border-bottom: 1px solid var(--hair);
   background: none; color: var(--faint); font: inherit; text-align: left; cursor: pointer; transition: color .3s ease;
 }
 .show-list [role=tab]:hover { color: var(--muted); }
@@ -224,7 +273,7 @@ h2 { font-weight: 650; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.04e
 .tile, .connects article {
   position: relative; isolation: isolate; overflow: hidden; border-radius: 26px;
   background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.016));
-  box-shadow: inset 0 0 0 1px var(--hair);
+  box-shadow: var(--card-rim);
 }
 .tile::before, .connects article::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s ease;
@@ -325,7 +374,7 @@ h2 { font-weight: 650; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.04e
   display: grid; grid-template-columns: minmax(140px, 1fr) minmax(70px, .75fr) auto minmax(70px, .75fr) minmax(140px, 1fr); align-items: center;
   border-radius: 30px; overflow: hidden;
   background: radial-gradient(56% 70% at 50% 46%, rgba(59,91,255,.09), transparent 72%), linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
-  box-shadow: inset 0 0 0 1px var(--hair);
+  box-shadow: var(--card-rim);
 }
 .flow-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 .flow-svg path { fill: none; transition: stroke .3s ease, opacity .3s ease; }
@@ -378,7 +427,9 @@ html:not(.motion) .flow-svg .comet { display: none; }
 
 .connects { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .connects article { padding: 20px 22px 22px; border-radius: 22px; transition: transform .35s var(--ease), box-shadow .35s ease; }
-.connects article:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(95, 214, 166, 0.42); }
+@media (hover: hover) and (pointer: fine) {
+  .connects article:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 1px 0 0 rgba(255,255,255,.05), inset 0 0 0 1px rgba(95, 214, 166, 0.42); }
+}
 .connects .head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .connects .logo { width: 40px; height: 40px; border-radius: 11px; background: #fff; display: grid; place-items: center; flex: none; }
 .connects .logo img { width: 22px; height: 22px; object-fit: contain; display: block; }
@@ -409,7 +460,7 @@ html:not(.motion) .flow-svg .comet { display: none; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .term {
   position: sticky; top: 100px; margin: 0; border-radius: 20px; overflow: hidden; background: #0b0c0f;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 40px 90px -40px rgba(0,0,0,.95), 0 0 90px -34px rgba(6,182,212,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 0 0 1px rgba(255,255,255,.1), 0 40px 90px -40px rgba(0,0,0,.95), 0 0 90px -34px rgba(6,182,212,.35);
   font-family: var(--mono); font-size: 12.5px;
 }
 .term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.07); color: var(--faint); font-size: 11px; }
@@ -481,8 +532,10 @@ footer { position: relative; z-index: 1; padding: 8px 0 36px; overflow: hidden; 
   .show-cap { display: block; margin-top: 18px; text-align: center; color: var(--muted); font-size: 15px; }
   .show-list { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 24px; padding: 2px; border: 0; }
   .show-list::-webkit-scrollbar { display: none; }
-  .show-list [role=tab] { flex: none; width: auto; padding: 9px 15px 11px; border: 0; border-radius: 999px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--hair); }
-  .show-list [role=tab].on { background: rgba(255,255,255,.1); }
+  .show-list [role=tab] { flex: none; width: auto; padding: 9px 15px 11px; border: 0; border-radius: 999px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--hair); transition: color .3s ease, background-color .25s ease, box-shadow .25s ease, transform .3s var(--ease); }
+  .show-list [role=tab].on { background: var(--here); box-shadow: var(--lens-rim); }
+  .show-list [role=tab].on::after { opacity: 1; }
+  .show-list [role=tab]:active { transform: scale(.97); box-shadow: var(--lens-press); transition-duration: var(--press); }
   .show-list [role=tab]::before, .show-d { display: none; }
   .show-t { font-size: 14px; }
   .show-bar { top: auto; bottom: 4px; left: 15px; right: 15px; width: auto; height: 2px; transform-origin: 0 50%; }
@@ -511,14 +564,17 @@ footer { position: relative; z-index: 1; padding: 8px 0 36px; overflow: hidden; 
 }
 
 /* Pages. The home splits into two doors; /cfos/ and /startups/ each carry their own pitch over the same parts. */
-.links a.here { color: var(--ink); background: rgba(255,255,255,.1); }
 .paths { padding-top: clamp(24px, 4vw, 48px); }
 .paths .scene-pair { margin-top: 32px; }
 a.scene { color: inherit; }
 a.scene:hover { text-decoration: none; }
 .path-k { font-size: 12px; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-.scene-copy .go { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 17px; border-radius: 999px; background: #fff; color: #0c0d10; font-size: 14px; font-weight: 650; transition: transform .3s var(--ease); }
-a.scene:hover .go { transform: translateX(3px); }
+.scene-copy .go { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 10px 17px; border-radius: 999px; background: #fff; color: #0c0d10; font-size: 14px; font-weight: 650; box-shadow: var(--pill-rim), var(--pill-lift); transition: transform .3s var(--ease), box-shadow .35s ease; }
+a.scene:active .go { transform: scale(.97); box-shadow: var(--pill-rim); transition-duration: var(--press); }
+@media (hover: hover) and (pointer: fine) {
+  a.scene:hover .go { transform: translateX(3px); }
+  a.scene:hover:active .go { transform: translateX(3px) scale(.97); }
+}
 .hero.wide { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-bottom: 32px; }
 .hero.wide .lede { max-width: 44em; }
 .browser { position: relative; top: auto; font-family: inherit; }
@@ -581,8 +637,9 @@ a.scene:hover .go { transform: translateX(3px); }
 .webshow .show-shots img { object-position: top left; }
 .webshow .show-cap { display: block; margin-top: 16px; color: var(--muted); font-size: 15px; }
 .webshow .show-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 2px; border: 0; }
-.webshow .show-list [role=tab] { flex: none; width: auto; padding: 9px 15px 11px; border: 0; border-radius: 999px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--hair); }
-.webshow .show-list [role=tab].on { background: rgba(255,255,255,.1); }
+.webshow .show-list [role=tab] { flex: none; width: auto; padding: 9px 15px 11px; border: 0; border-radius: 999px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--hair); transition: color .3s ease, background-color .25s ease, box-shadow .25s ease, transform .3s var(--ease); }
+.webshow .show-list [role=tab].on { background: var(--here); box-shadow: var(--lens-rim); }
+.webshow .show-list [role=tab]:active { transform: scale(.97); box-shadow: var(--lens-press); transition-duration: var(--press); }
 .webshow .show-list [role=tab]::before, .webshow .show-d { display: none; }
 .webshow .show-t { font-size: 14px; }
 .webshow .show-bar { top: auto; bottom: 4px; left: 15px; right: 15px; width: auto; height: 2px; transform-origin: 0 50%; transform: scaleX(0); }
