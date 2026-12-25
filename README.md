@@ -80,9 +80,10 @@ and names the card it could not find. When a picture changes shape, change its `
 
 ## The form
 
-`#contact-form` posts JSON (`name`, `email`, `company`, `role`, `note`, `page`) to the address in its `data-endpoint`,
-when it has one. Without one it opens the visitor's own email, filled in and addressed to `data-to`, and offers the
-message to copy. Nothing goes to a third party until an endpoint is chosen.
+`#contact-form` posts to a Google form, "Gregory beta", which adds a row to a sheet and sends an email. Each field's
+`name` is the number Google gave that question, so a new form or a new question needs its own numbers here. Without
+script the browser posts it by itself and shows Google's thank-you page. Google does not let the page read its answer: a
+wrong number fails without a word, so after any change send one and look in the sheet.
 
 ## The look
 

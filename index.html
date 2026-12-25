@@ -230,19 +230,19 @@
       <p class="lead">We are starting with a small group. Tell us what you sell. One of us writes back.</p>
       <p class="lead small">Or write to <a href="mailto:hello@gregory.work">hello@gregory.work</a></p>
     </div>
-    <form id="contact-form" data-to="hello@gregory.work" data-subject="Gregory beta" novalidate>
-      <label><span>Your name</span><input name="name" autocomplete="name" required></label>
-      <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
-      <label><span>Your business</span><input name="company" autocomplete="organization"></label>
-      <label><span>I run</span><select name="role">
+    <form id="contact-form" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSd8QJnQLxDLkx9dfy56jkakkEVsE1z3pB7Hl6lQnU_mKwT7og/formResponse">
+      <label><span>Your name</span><input name="entry.1158391735" autocomplete="name" required></label>
+      <label><span>Email</span><input type="email" name="entry.731502707" autocomplete="email" required></label>
+      <label><span>Your business</span><input name="entry.1409331374" autocomplete="organization"></label>
+      <label><span>I run</span><select name="entry.1568074837">
         <option value="" selected>Choose one</option>
-        <option value="brand">A product brand</option>
-        <option value="shop">A shop or a café</option>
-        <option value="cfo">The numbers for others</option>
-        <option value="other">Something else</option>
+        <option>A product brand</option>
+        <option>A shop or a café</option>
+        <option>The numbers for others</option>
+        <option>Something else</option>
       </select></label>
-      <label class="wide"><span>What do you sell? <em>Optional</em></span><textarea name="note" rows="3"></textarea></label>
-      <div class="wide send"><button class="btn" type="submit">Join the beta</button><button class="btn ghost copy" type="button" hidden>Copy the message</button><p id="form-note" aria-live="polite"></p></div>
+      <label class="wide"><span>What do you sell? <em>Optional</em></span><textarea name="entry.1112654511" rows="3"></textarea></label>
+      <div class="wide send"><button class="btn" type="submit">Join the beta</button><p id="form-note" aria-live="polite">We keep this in a Google sheet, only to write back to you.</p></div>
     </form>
 
   </div>

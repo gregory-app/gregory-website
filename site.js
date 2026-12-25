@@ -52,60 +52,33 @@
     if (document.readyState === "complete") begin(); else window.addEventListener("load", begin);
   });
 
-  // The form. With an endpoint it posts JSON there; without one it opens the visitor's own email app,
-  // and offers the message to copy, since many people read their mail in a browser.
+  // The form. It goes to a Google form, which fills a sheet. Without this script the browser posts it
+  // there by itself. Google does not let another site read its answer, so only a lost connection
+  // shows here as a failure: after any change to the Google form, send one and look in the sheet.
   run(function () {
     var form = document.getElementById("contact-form");
     var note = document.getElementById("form-note");
-    var copy = form.querySelector(".copy");
-    var to = form.getAttribute("data-to");
-    var endpoint = form.getAttribute("data-endpoint");
-    var message = "";
+    var button = form.querySelector("button");
+    var name = form.querySelector("[autocomplete=name]");
+    var email = form.querySelector("[type=email]");
     function say(text, kind) { note.textContent = text; note.className = kind || ""; }
-    if (!endpoint) say("This opens your email, already filled in.");
-    copy.addEventListener("click", function () {
-      navigator.clipboard.writeText(message).then(
-        function () { say("Copied. Paste it into an email to " + to + ".", "ok"); },
-        function () { say("That did not copy. Write to " + to + " instead.", "bad"); });
-    });
+    form.noValidate = true;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var el = form.elements;
-      var bad = null;
-      ["name", "email"].forEach(function (n) {
-        var v = el[n].value.trim();
-        var ok = n === "email" ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !!v;
-        if (ok) el[n].removeAttribute("aria-invalid"); else el[n].setAttribute("aria-invalid", "true");
-        if (!ok && !bad) bad = el[n];
-      });
+      if (button.disabled) return;
+      var bad = [name, email].filter(function (el) {
+        var v = el.value.trim();
+        var ok = el === email ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !!v;
+        if (ok) el.removeAttribute("aria-invalid"); else el.setAttribute("aria-invalid", "true");
+        return !ok;
+      })[0];
       if (bad) { bad.focus(); say("Add your name and your email, so we can write back.", "bad"); return; }
-      var fields = {
-        name: el.name.value.trim(),
-        email: el.email.value.trim(),
-        company: el.company.value.trim(),
-        role: el.role.value ? el.role.options[el.role.selectedIndex].text : "",
-        note: el.note.value.trim(),
-        page: location.pathname
-      };
-      if (endpoint) {
-        say("Sending…");
-        fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(fields) })
-          .then(function (r) { if (!r.ok) throw new Error(String(r.status)); form.reset(); say("You are on the list. One of us will write back.", "ok"); })
-          .catch(function () { say("That did not send. Write to " + to + " instead.", "bad"); });
-        return;
-      }
-      message = [
-        "I would like to join the Gregory beta.",
-        "",
-        "Name: " + fields.name,
-        "Email: " + fields.email,
-        "Business: " + (fields.company || "-"),
-        "I run: " + (fields.role || "-"),
-        "What we sell: " + (fields.note || "-")
-      ].join("\n");
-      location.href = "mailto:" + to + "?subject=" + encodeURIComponent(form.getAttribute("data-subject") + ": " + (fields.company || fields.name)) + "&body=" + encodeURIComponent(message);
-      copy.hidden = !(navigator.clipboard && navigator.clipboard.writeText);
-      say("Press send in your email and you are on the list. No email opened? Copy the message and send it to " + to + ".", "ok");
+      button.disabled = true;
+      say("Sending…");
+      fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
+        .then(function () { form.reset(); say("You are on the list. One of us will write back.", "ok"); },
+          function () { say("That did not send. Write to hello@gregory.work instead.", "bad"); })
+        .then(function () { button.disabled = false; });
     });
   });
 })();
