@@ -2,445 +2,272 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gregory — the AI on the numbers a forecast turns on</title>
-<meta name="description" content="Gregory is the AI on the numbers a forecast turns on: in Excel for the CFO who keeps the model, on the web for the founder who runs on it. It has read the model, the books, and the call. A figure it cannot point at, it withholds. Nothing changes until a person signs.">
-<meta property="og:title" content="Gregory — the AI on the numbers a forecast turns on">
-<meta property="og:description" content="Gregory is the AI on the numbers a forecast turns on: in Excel for the CFO who keeps the model, on the web for the founder who runs on it. It has read the model, the books, and the call. A figure it cannot point at, it withholds. Nothing changes until a person signs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gregory: sell more, keep more</title>
+<meta name="description" content="For small product brands and shops. Gregory reads your shop, your warehouse and your books, then tells you what to do next. Join the beta.">
+<link rel="canonical" href="https://gregory.work/">
+<meta property="og:title" content="Gregory: sell more, keep more">
+<meta property="og:description" content="For small product brands and shops. Gregory reads your shop, your warehouse and your books, then tells you what to do next.">
 <meta property="og:url" content="https://gregory.work/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#070708">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2306775a'/%3E%3Cpath d='M8.2 12.6 10.6 15l4.2-4.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17.4 12.2h6.2M8.2 17.6h15.2M8.2 21.2h9.4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
-<script>
-/* Motion is opt-in: without script, or under reduced motion, every section is simply there. */
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
-</script>
+<meta property="og:image" content="https://gregory.work/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A city at dusk, and the words: Sell more. Keep more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2305070c'/%3E%3Cpath d='M18 32h64v16H18ZM18 57h39v16H18Z' fill='%23fff'/%3E%3Ccircle cx='72' cy='65' r='8.500' fill='%2334c08b'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="/media/film/still-wide.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="/media/film/still-tall.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/film.css">
+<link rel="stylesheet" href="/live.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="sky" id="sky" aria-hidden="true">
-  <div class="field"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
-  <canvas id="aurora"></canvas>
-</div>
-<header id="top">
-  <div class="wrap nav">
-    <a class="brand" href="/">
-      <span class="mark" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.2 6 9.2l3.4-3.8"/><path d="M12.4 7h4M4 12.5h12M4 15.6h7.5"/></svg>
-      </span>
-      Gregory
-    </a>
-    <nav class="links" aria-label="Sections">
-      <a href="#work">Excel</a>
-      <a href="#web">Web</a>
-      <a href="#month">Month</a>
-      <a href="#why">Why</a>
-      <a href="#rules">Rules</a>
-    </nav>
-    <a class="btn" href="#contact">Get Gregory</a>
-  </div>
-  <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+<a class="skip-to" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="Gregory, home">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M5 20h90v23H5ZM5 57h58v23H5Z" fill="currentColor"/><circle cx="83.500" cy="68.500" r="11.500" fill="#34c08b"/></svg>
+    <span>Gregory</span>
+  </a>
+  <nav aria-label="On this page">
+    <a href="#the-film">The film</a>
+    <a href="#stories">Stories</a>
+    <a href="#app">The app</a>
+    <a href="#connect">Connect</a>
+    <a href="#for-cfos">Excel</a>
+  </nav>
+  <a class="btn" href="#join">Join the beta</a>
 </header>
+
 <main id="main">
-  <div class="wrap hero">
+
+<!-- Every part is one screen. Inside a group the next screen slides over the one before; .long ones hold while they play out. -->
+<div class="group">
+<section class="scene" id="door" aria-label="Gregory">
+  <div class="pic city-now" aria-hidden="true"><picture><source media="(max-aspect-ratio: 4/5)" srcset="/media/film/still-tall.webp"><img src="/media/film/still-wide.webp" alt=""></picture><video id="cities" muted playsinline loop preload="none"></video></div>
+  <div class="hello">
+    <h1 aria-label="Sell more. Keep more."><span class="l"><span>Sell more.</span></span><span class="l"><span>Keep more<i></i></span></span></h1>
+    <p><b>For small brands and shops.</b> Gregory reads your shop, your warehouse and your books, then tells you what to do next.</p>
+    <a class="btn" href="#join">Join the beta</a>
+  </div>
+  <a class="down" href="#the-film">Meet Sam, Jim and Lauren<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  <button type="button" class="gl rd" id="rest" hidden aria-label="Hold the page still"></button>
+</section>
+
+<i class="at" id="the-film"></i>
+<section class="scene reel" aria-label="The film">
+<div id="film" data-mode="idle">
+  <p class="unseen">A ninety second film with no sound. Sam’s toys run out. Jim is billed for boxes that never shipped. Lauren’s raincoats are in the wrong city. Gregory reads their shops, warehouses and books, and tells each of them what to do.</p>
+  <div class="film" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="/media/film/first-tall.webp"><img class="first" src="/media/film/first-wide.webp" alt=""></picture><video class="a" playsinline muted preload="none"></video></div>
+  <div class="low"></div><div class="shade"></div><div class="deep"></div>
+  <div class="wait" role="status" aria-label="The film is loading" hidden></div><div class="tv" aria-hidden="true"></div><div class="net" aria-hidden="true"></div>
+  <div class="ui">
+    <div class="top"><button type="button" class="gl sound" hidden aria-pressed="true"></button><button type="button" class="gl rd hold" hidden aria-label="Pause the film"></button></div>
     <div>
-      <p class="badge"><span class="spark" aria-hidden="true">✦</span>For the forecast</p>
-      <h1>
-        <span>Ask the</span>
-        <span class="cycle-row">
-          <span class="cycle-slot"><em id="cycle-word">model</em><span class="period">.</span></span>
-          <small class="cycle-index" id="cycle-index">01 / 03</small>
-        </span>
-      </h1>
-      <p class="lede">The AI on the numbers a forecast turns on: in Excel for the CFO who keeps the model, on the web for the founder who runs on it. It has read the model, the books, and the call. A figure it cannot point at, it withholds. Nothing changes until a person signs.</p>
-      <div class="actions">
-        <a class="btn" href="#contact">Get Gregory</a>
-        <a class="btn ghost" href="#work">See it work</a>
-      </div>
-      <p class="mono">Excel · Google Sheets · QuickBooks · Xero · Shopify · Claude · ChatGPT</p>
-    </div>
-    <div class="stage demo" id="stage">
-      <div class="halo" aria-hidden="true"></div>
-      <div class="tilt">
-        <div class="stack" id="stack">
-          <img class="shot on" data-shot="model" src="/media/model.png" alt="The Excel pane on Model: what moves the answer, the drivers under Cash.">
-          <img class="shot" data-shot="cell" src="/media/cell.png" alt="The Excel pane on a signed cell: price per unit, its source, Ask Gregory.">
-          <img class="shot" data-shot="call" src="/media/sign.png" alt="An unsigned cell: Fill with Gregory, then Sign.">
-        </div>
-      </div>
-      <div class="chips" aria-hidden="true">
-        <div class="chip on" data-for="model">
-          <p class="chip-k">Target · Cash</p>
-          <p class="chip-big" id="tick">66,202</p>
-          <p class="chip-line"><span class="up">+120</span>Price per unit moved 1%</p>
-        </div>
-        <div class="chip" data-for="cell">
-          <p class="chip-k">Inputs!B3 · Price per unit</p>
-          <p class="chip-line"><span class="dot ok"></span><b>Signed</b> · Toy price list · 5 Oct 2026</p>
-          <p class="chip-m">7f3a91c2e04b</p>
-        </div>
-        <div class="chip" data-for="call">
-          <p class="chip-k"><span class="spark">✦</span>Fill with Gregory</p>
-          <p class="chip-q">“Landed cost comes in at <mark>2.10</mark> a unit.”</p>
-          <p class="chip-m">From the call, word for word.</p>
-        </div>
-      </div>
+      <div class="say" aria-hidden="true"><div class="last"><span class="ln"><b>Sell more.</b><i></i></span><span class="ln"><b>Keep more</b><i></i><span class="stop"></span></span></div></div>
+      <div class="in"><a class="btn" href="#join">Join the beta</a><button type="button" class="btn ghost again">Play again</button></div>
     </div>
   </div>
-  <div class="marquee demo" aria-hidden="true">
-    <div class="track" id="track">
-      <span><img src="/media/logos/microsoftexcel.svg" alt="Excel"></span>
-      <span><img src="/media/logos/googlesheets.svg" alt="Google Sheets"></span>
-      <span><img src="/media/logos/anthropic.svg" alt="Claude"></span>
-      <span><img src="/media/logos/openai.svg" alt="ChatGPT"></span>
-      <span><img src="/media/logos/microsoft.svg" alt="Microsoft 365"></span>
-      <span><img src="/media/logos/microsoftonedrive.svg" alt="OneDrive"></span>
-      <span><img src="/media/logos/googledrive-color.svg" alt="Google Drive"></span>
-      <span><img src="/media/logos/quickbooks.svg" alt="QuickBooks"></span>
-      <span><img src="/media/logos/shopify.svg" alt="Shopify"></span>
-      <span class="word">Xero</span>
-      <span class="word">Email</span>
-      <span class="word">Calls</span>
-      <span class="word">PDFs</span>
+  <button type="button" class="gl play" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.300v13.400a.8.8 0 0 0 1.220.680l10.600-6.700a.8.8 0 0 0 0-1.360L9.220 4.620A.8.8 0 0 0 8 5.300Z"/></svg>Play the film<span>90 sec</span></button>
+  <p class="oops" role="status" hidden>The film did not load. Try again in a moment.</p>
+</div>
+
+</section>
+</div>
+
+<i class="at" id="stories"></i>
+<section class="long track" aria-label="Three owners">
+  <div class="stay">
+    <div class="rail">
+      <div class="panel say">
+        <h2>Money slips out between your shop, your warehouse and your books.</h2>
+        <div class="leak" aria-hidden="true"><canvas></canvas><span>Shop</span><span>Warehouse</span><span>Books</span></div>
+        <p class="fine">Sam, Jim and Lauren are made up, and so is every number on this page. The film is their story, and shows where Gregory is headed.</p>
+      </div>
+      <article class="panel">
+        <img class="pic" src="/media/people/sam.webp" width="2200" height="1238" alt="Two hands hold a wrapped present." loading="lazy">
+        <div class="words"><p>Sam sells toys</p><h3>The best one always runs out.</h3><p class="then">Gregory counts the days left. Sam orders in time.</p></div>
+        <div class="lc stock" data-live="stock">
+          <h4 class="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8-4 8 4v8.500l-8 4-8-4ZM4 8l8 4 8-4M12 12v8.500"/></svg>What runs out first</h4>
+          <ul><li><span>Toy trains</span><b><span class="n">6</span> days</b><i class="meter"><i style="--to:.151"></i></i></li><li><span>Teddy bears</span><b><span class="n">17</span> days</b><i class="meter"><i style="--to:.425"></i></i></li></ul>
+        </div>
+      </article>
+      <article class="panel">
+        <img class="pic" src="/media/people/jim.webp" width="2200" height="1238" alt="A baker in a blue apron at work." loading="lazy">
+        <div class="words"><p>Jim bakes cookies</p><h3>Billed for boxes that never shipped.</h3><p class="then">Gregory checks the bill. Jim asks for $1,140 back.</p></div>
+        <div class="lc bill" data-live="bill">
+          <h4 class="t">The warehouse’s bill, checked</h4>
+          <dl><dt>Billed</dt><dd><i class="meter"><i class="same"></i><i class="over"></i></i><b class="n">8,440</b></dd><dt>Shipped</dt><dd><i class="meter"><i class="same"></i></i><b class="n">7,240</b></dd></dl>
+          <div class="days" role="img" aria-label="Boxes shipped each day in November, about 241 a day."></div>
+          <p class="foot" aria-live="off"><b>1,200 never left.</b> $1,140 to ask for.</p>
+        </div>
+      </article>
+      <article class="panel">
+        <img class="pic" src="/media/people/lauren.webp" width="2200" height="1238" alt="Two people beside a rail of bright coats." loading="lazy">
+        <div class="words"><p>Lauren makes raincoats</p><h3>Orders in Seattle. Coats in Austin.</h3><p class="then">Gregory finds them. Lauren asks Austin to let them go.</p></div>
+        <div class="lc locked" data-live="locked">
+          <h4 class="t">Waiting on locked stock</h4>
+          <p class="sum">$12,240</p>
+          <p class="line"><span>Waiting in Seattle</span><b class="w">180</b></p><i class="meter hatch"><i></i></i>
+          <p class="line"><span>Locked in Austin</span><b class="k">180</b></p><i class="meter slide"><i></i><input type="range" min="0" max="180" value="0" aria-label="Raincoats to free in Austin"></i>
+          <p class="foot">Drag to free them.</p>
+        </div>
+      </article>
     </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
-  <section id="work">
-    <div class="wrap show">
-      <div class="show-stage reveal" style="--d:2">
-        <div class="show-shots" id="show-shots" role="tabpanel" aria-label="The Excel pane">
-          <img class="on" src="/media/model.png" alt="What moves the answer, with the drivers under Cash.">
-          <img src="/media/table.png" alt="A sensitivity table: opening cash against price per unit, Cash at every point, coloured by how far it moved." loading="lazy">
-          <img src="/media/run.png" alt="After a run in Excel: Cash at 68,582, up 3.8%, and the drivers ranked." loading="lazy">
-          <img src="/media/cell.png" alt="A signed cell, price per unit, with its source." loading="lazy">
-          <img src="/media/sign.png" alt="An unsigned cell, with Fill with Gregory and Sign." loading="lazy">
-          <img src="/media/review.png" alt="Review: one note from Gregory, and what is worth checking." loading="lazy">
-          <img src="/media/chat.png" alt="Chat about a finding: a question, Gregory's answer, the cell unchanged." loading="lazy">
-          <img src="/media/month.png" alt="The month in the pane: August from QuickBooks, the totals tie, the CFO's rule, Run the rule now and Revoke." loading="lazy">
-        </div>
-        <p class="show-cap" id="show-cap" aria-hidden="true">The inputs that move Cash, and how far.</p>
-      </div>
-      <div class="show-copy">
-        <p class="kicker reveal"><span class="ix">01</span>In Excel</p>
-        <h2 class="reveal" style="--d:1">On the cell, for the CFO.</h2>
-        <p class="intro reveal" style="--d:2">Where the model is kept. What moves the answer, the table, the cell and its source, the signature, Review, Chat, and the month. Shot in the pane, on a toy model.</p>
-        <div class="show-list reveal demo" style="--d:3" id="show-list" role="tablist" aria-label="Screens in the pane">
-          <button type="button" role="tab" aria-selected="true" class="on" aria-controls="show-shots"><span class="show-t">What moves the answer</span><span class="show-d"><span>The inputs that move Cash, and how far.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="show-shots"><span class="show-t">The table</span><span class="show-d"><span>Opening cash against price. Cash at every point.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="show-shots"><span class="show-t">After a run</span><span class="show-d"><span>Every driver put back. Cash moved 3.8%.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="show-shots"><span class="show-t">The cell</span><span class="show-d"><span>Signed, with the source, and Ask Gregory.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="show-shots"><span class="show-t">You sign</span><span class="show-d"><span>Fill with Gregory drafts the source. You still sign.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="show-shots"><span class="show-t">Review</span><span class="show-d"><span>One note open. What is worth checking.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="show-shots"><span class="show-t">Chat</span><span class="show-d"><span>Ask about the finding. The cell is not changed.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="show-shots"><span class="show-t">The month</span><span class="show-d"><span>QuickBooks read, the totals tie, your rule ran.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-        </div>
-      </div>
+</section>
+
+<i class="at" id="app"></i>
+<section class="long grow" aria-label="The app">
+  <div class="stay">
+    <div class="title"><h2>Open it. See where your money goes.</h2><p class="lead">This is Sam’s page, over Sam’s city. Yours opens over your own.</p></div>
+    <figure class="window"><picture><source media="(max-width: 700px)" srcset="/media/app/overview-phone.webp" width="1080" height="4154"><img src="/media/app/overview.webp" width="2880" height="2400" alt="Gregory’s Overview for Sam’s Toys, over Austin at dusk. One dollar came in, 78 cents went out. Below: what to do this week, what is in the bank, a payout that is not in the books, and what runs out first." loading="lazy"></picture></figure>
+  </div>
+</section>
+
+<div class="group">
+<section class="scene week" aria-label="This week">
+  <img class="pic drift" src="/media/cities/chicago.webp" width="1920" height="1080" alt="" loading="lazy">
+  <div class="two">
+    <div class="words"><h2>A short list for the week.</h2><p class="lead">What to check, chase, pay and reorder. Press one.</p></div>
+    <div class="lc list" data-live="week"><h3 class="t">Do this week</h3><ul>
+      <li><button type="button" aria-expanded="false" aria-controls="w1"><svg viewBox="0 0 24 24" aria-hidden="true" class="i1"><rect x="3.500" y="6" width="17" height="12.500" rx="2.500"/><path d="M3.500 10h17M7 14.700h4"/></svg><span>Check 1 payout</span><b>$2,000</b><svg viewBox="0 0 24 24" aria-hidden="true" class="more"><path d="m7 10 5 5 5-5"/></svg></button><div class="open" id="w1"><ul><li><span>Shopify, 13 Dec. Paid out, not in the books</span><b>$2,000</b></li></ul></div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="w2"><svg viewBox="0 0 24 24" aria-hidden="true" class="i2"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg><span>Chase 2 late invoices</span><b>$3,750</b><svg viewBox="0 0 24 24" aria-hidden="true" class="more"><path d="m7 10 5 5 5-5"/></svg></button><div class="open" id="w2"><ul><li><span>Maple Street Books, 12 days late</span><b>$2,300</b></li><li><span>The Kite Corner, 5 days late</span><b>$1,450</b></li></ul></div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="w3"><svg viewBox="0 0 24 24" aria-hidden="true" class="i3"><path d="M6 3.800h12v16.400l-2.400-1.600-2.400 1.600-2.400-1.600-2.400 1.600L6 20.200ZM9.500 8.500h5M9.500 12h5"/></svg><span>Pay 1 overdue bill</span><b>$4,200</b><svg viewBox="0 0 24 24" aria-hidden="true" class="more"><path d="m7 10 5 5 5-5"/></svg></button><div class="open" id="w3"><ul><li><span>Pine Wood Works, 4 days late</span><b>$4,200</b></li></ul></div></li>
+      <li><button type="button" aria-expanded="false" aria-controls="w4"><svg viewBox="0 0 24 24" aria-hidden="true" class="i4"><path d="m4 8 8-4 8 4v8.500l-8 4-8-4ZM4 8l8 4 8-4M12 12v8.500"/></svg><span>Toy trains running out</span><b>6 days</b><svg viewBox="0 0 24 24" aria-hidden="true" class="more"><path d="m7 10 5 5 5-5"/></svg></button><div class="open" id="w4"><ul><li><span>Toy trains</span><b>200 left</b></li><li><span>Teddy bears</span><b>17 days</b></li></ul></div></li>
+    </ul></div>
+  </div>
+</section>
+<section class="scene ask" aria-label="Ask Gregory">
+  <div class="two">
+    <div class="words"><h2>Just ask.</h2><p class="lead">Sales, profit, bills and goals, in plain words.</p></div>
+    <div class="phone" data-live="ask"><div class="chat">
+      <p class="q">What changed last month?</p>
+      <p class="dotdot" aria-hidden="true"><i></i><i></i><i></i></p>
+      <div class="a"><p><b>November 2026, from the books: Online sales moved most, up $6,244 on October.</b></p><p>Analytics shows every line.</p><span>Open Analytics <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <p class="type"><span></span></p>
+    </div></div>
+  </div>
+</section>
+</div>
+
+<div class="group">
+<section class="scene money" aria-label="Where the money went">
+  <div class="lead-in"><h2>Follow every dollar.</h2><p class="lead read" aria-live="off">$100,938 came in. $21,838 was kept.</p></div>
+  <div class="flow" data-live="money" role="img" aria-label="Where Sam’s money went in November. In: online sales $50,042, shop sales $31,170, wholesale $19,669, interest $56. Out: toys $38,366, packing and shipping $8,242, advertising $13,854, payroll $12,242, rent $4,968, two more $1,428. Kept: $21,838."><noscript><img src="/media/app/money.webp" width="2000" height="695" alt=""></noscript></div>
+</section>
+<section class="scene sales" aria-label="Where sales came from">
+  <img class="pic drift" src="/media/cities/seattle.webp" width="1920" height="1080" alt="" loading="lazy">
+  <div class="two">
+    <div class="words"><h2>See what sells.</h2><p class="lead">Every month, side by side. Pick one.</p></div>
+    <div class="lc months" data-live="sales"><h3 class="t">Where sales came from</h3><p class="sum">$100,882</p><p class="when">November 2026</p><ul class="key"></ul><div class="cols" role="group" aria-label="Thirteen months of sales"></div></div>
+  </div>
+</section>
+</div>
+
+<div class="group">
+<section class="scene start" aria-label="The first question">
+  <div class="centre">
+    <p class="lead">Start with one question.</p>
+    <div class="pick" role="tablist" aria-label="The first question"><button type="button" role="tab" id="q1" aria-controls="q" aria-selected="true">Books</button><button type="button" role="tab" id="q2" aria-controls="q" aria-selected="false" tabindex="-1">Shop</button><button type="button" role="tab" id="q3" aria-controls="q" aria-selected="false" tabindex="-1">Warehouse</button></div>
+    <div class="ans" id="q" role="tabpanel" aria-labelledby="q1" data-live="first">
+      <div class="on"><h2>Where does your money go?</h2><div class="cents"><i style="--w:39;--c:#22c3e6"><b>39¢</b>Product</i><i style="--w:26;--c:#f5b13d"><b>26¢</b>Ads</i><i style="--w:20;--c:#a0a1a7"><b>20¢</b>The rest</i><i style="--w:15;--c:#34c08b"><b>15¢</b>Yours</i></div></div>
+      <div><h2>How are sales going?</h2><div class="ups"><i style="--h:60"></i><i style="--h:52"></i><i style="--h:56"></i><i style="--h:68"></i><i style="--h:63"></i><i style="--h:77"></i><i style="--h:71"></i><i style="--h:66"></i><i style="--h:74"></i><i style="--h:85"></i><i style="--h:92"></i><i style="--h:100"></i></div></div>
+      <div><h2>What runs out first?</h2><ul class="left"><li><span>Your best seller</span><i class="meter"><i style="--to:.225;--c:#f5b13d"></i></i><b>9 days</b></li><li><span>Your second</span><i class="meter"><i style="--to:.525"></i></i><b>21 days</b></li><li><span>Your third</span><i class="meter"><i style="--to:.95"></i></i><b>38 days</b></li></ul></div>
     </div>
-  </section>
-  <section id="web" class="glow">
-    <div class="wrap">
-      <p class="kicker reveal"><span class="ix">02</span>On the web</p>
-      <h2 class="reveal" style="--d:1">On the web, for everyone who runs on it.</h2>
-      <p class="intro reveal" style="--d:2">The founder, the team, every client a CFO keeps. The numbers against plan, what moved, and a package for the board, from the same record the CFO signs in Excel. Nothing is rebuilt.</p>
-      <div class="webshow reveal demo" style="--d:3">
-        <figure class="term browser">
-          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Gregory · demo practice</span></div>
-          <div class="show-shots" id="web-shots" role="tabpanel" aria-label="The web app">
-          <img class="on" src="/media/web/companies.webp" alt="Companies: four demo companies, each with how much is signed and what waits.">
-          <img src="/media/web/dashboard.webp" alt="Analytics: net revenue, gross profit, margin, EBITDA and cash, each against the model’s budget." loading="lazy">
-          <img src="/media/web/budget.webp" alt="A heatmap of every output against budget month by month, and a waterfall from budget to actual by channel." loading="lazy">
-          <img src="/media/web/lines.webp" alt="Each line against the budget in the model, in dollars and percent, and net revenue by channel." loading="lazy">
-          <img src="/media/web/packages.webp" alt="A signed monthly package to investors: each output, its actual and forecast, and the signed inputs under it." loading="lazy">
-          </div>
-        </figure>
-        <p class="show-cap" aria-hidden="true"></p>
-        <div class="show-list" role="tablist" aria-label="Screens in the web app">
-          <button type="button" role="tab" aria-selected="true" class="on" aria-controls="web-shots"><span class="show-t">Every client</span><span class="show-d"><span>A practice at a glance: each company, what is signed, and what waits.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="web-shots"><span class="show-t">The numbers</span><span class="show-d"><span>Each output against the budget in the model, with its trend.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="web-shots"><span class="show-t">Month by month</span><span class="show-d"><span>Better or worse than budget, every month, and where the gap came from.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="web-shots"><span class="show-t">Every line</span><span class="show-d"><span>Each line and each channel against budget. Click one to see only it.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-          <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="web-shots"><span class="show-t">The package</span><span class="show-d"><span>A signed package for the board, and what each number rests on.</span></span><span class="show-bar" aria-hidden="true"></span></button>
-        </div>
-      </div>
-      <p class="shot-note">Bluebird Coffee and the other companies are a demo practice. Their numbers are made up.</p>
+    <p class="fine">An example. Gregory answers with your own.</p>
+  </div>
+</section>
+<i class="at" id="connect"></i>
+<section class="scene join-up" aria-label="What it connects">
+  <div class="lead-in"><h2>Connect once. Gregory keeps reading.</h2><p class="lead">Every night. We help you set it up.</p></div>
+  <div class="net2" data-live="net">
+    <svg class="lines" aria-hidden="true"></svg>
+    <ul class="from">
+      <li data-to="profit cash" tabindex="0"><img src="/media/logos/quickbooks.svg" width="28" height="28" alt="">QuickBooks</li>
+      <li data-to="profit" tabindex="0"><img src="/media/logos/xero.svg" width="44" height="28" alt="">Xero</li>
+      <li data-to="sales payouts" tabindex="0"><img src="/media/logos/shopify.svg" width="28" height="28" alt="">Shopify</li>
+      <li data-to="payouts" tabindex="0"><img src="/media/logos/stripe.svg" width="28" height="28" alt="">Stripe</li>
+      <li data-to="sales" tabindex="0"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 13.500h14l1 6.500H4ZM7.500 13.500V5h9v8.500M10 8h4M10.500 16.800h3"/></svg>Square</li>
+      <li data-to="stock" tabindex="0"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3.500 20V9.500L12 4.500l8.500 5V20M7.500 20v-7.500h9V20M7.500 16.200h9"/></svg>Your warehouse</li>
+    </ul>
+    <div class="core" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M5 20h90v23H5ZM5 57h58v23H5Z" fill="#fff"/><circle cx="83.500" cy="68.500" r="11.500" fill="#34c08b"/></svg></div>
+    <ul class="to"><li id="to-profit">Profit</li><li id="to-cash">Cash</li><li id="to-sales">Sales</li><li id="to-payouts">Payouts</li><li id="to-stock">Stock</li></ul>
+  </div>
+  <p class="lead small">Or drop in a file: a stock list, a warehouse bill, payroll.</p>
+</section>
+</div>
+
+<div class="group">
+<section class="scene yours" aria-label="Who decides">
+  <div class="centre">
+    <h2>Gregory proposes. You decide.</h2>
+    <ul class="vows" data-live="vows">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="5" y="10.500" width="14" height="9.500" rx="3"/><path pathLength="1" d="M8.200 10.500V8a3.800 3.800 0 0 1 7.600 0v2.500"/></svg><b>It changes nothing</b><span>in your shop, your books or your bank.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="12" r="8.500"/><path pathLength="1" d="m8.400 12.300 2.500 2.500 4.900-5.200"/></svg><b>You say yes or no</b><span>to each thing it finds. Then you do it.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M12 3.800 5 6.400v5.200c0 4.200 2.900 7.300 7 8.600 4.100-1.300 7-4.400 7-8.600V6.400Z"/></svg><b>Your numbers stay yours</b><span>They do not train any AI.</span></li>
+    </ul>
+  </div>
+</section>
+<i class="at" id="for-cfos"></i>
+<section class="scene excel" aria-label="In Excel">
+  <div class="two">
+    <div class="words"><h2>Keep your plan in Excel?</h2><p class="lead">Gregory sits beside it. It shows which numbers move the answer, and where each one came from. For the person who does your numbers, too.</p><p class="lead small">Claude and ChatGPT can read Gregory as well. They can draft. Only you approve.</p></div>
+    <figure class="pane"><img src="/media/app/excel.webp" width="640" height="1310" alt="Gregory beside a spreadsheet in Excel: for cash to grow by 10%, how far each number must move alone." loading="lazy"></figure>
+  </div>
+</section>
+</div>
+
+<i class="at" id="join"></i>
+<section class="last-one" aria-label="Join the beta">
+  <div class="wrap split" id="contact">
+    <div id="for-startups">
+      <h2>Join the beta.</h2>
+      <p class="lead">We are starting with a small group. Tell us what you sell. One of us writes back.</p>
+      <p class="lead small">Or write to <a href="mailto:hello@gregory.work">hello@gregory.work</a></p>
     </div>
-  </section>
-  <section id="month">
-    <div class="wrap">
-      <p class="kicker reveal"><span class="ix">03</span>The month</p>
-      <h2 class="reveal" style="--d:1">The month comes to you.</h2>
-      <p class="intro reveal" style="--d:2">Connect QuickBooks, Xero or Shopify once. On the pull day, Gregory reads one report from each and lines the actuals up against the rows they belong to. Nobody chases the close.</p>
-      <div class="month-wrap">
-        <figure class="term browser reveal" style="--d:2">
-          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Gregory · Bluebird Coffee · This month</span></div>
-          <img src="/media/web/month.webp" width="1130" height="494" loading="lazy" alt="This month: the QuickBooks pull for September, eight lines matched, none ambiguous, eight rows waiting.">
-        </figure>
-        <div class="reveal" style="--d:3">
-          <article class="rule"><span class="rule-n">01</span><h3><svg class="ck" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M6.4 10.2 8.8 12.6 13.8 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>One report a month, from each source.</h3><p>Read straight from the vendor on each client’s pull day, matched to the rows it sums into. No warehouse, no export to chase.</p></article>
-          <article class="rule"><span class="rule-n">02</span><h3><svg class="ck" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M6.4 10.2 8.8 12.6 13.8 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Written only under a rule you signed.</h3><p>Sign a rule once per source and the month applies on its own, through the same gate as every other change. Without one, it waits for you. A file on a desktop always waits.</p></article>
-          <article class="rule"><span class="rule-n">03</span><h3><svg class="ck" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M6.4 10.2 8.8 12.6 13.8 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>What moved, and one way back.</h3><p>Each month says what was pulled, what was written, and what still waits. Reverse this month puts the prior numbers back, through the gate.</p></article>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="why" class="glow">
-    <div class="wrap">
-      <p class="kicker reveal"><span class="ix">04</span>Why it stays</p>
-      <h2 class="reveal" style="--d:1">Why it stays open.</h2>
-      <p class="intro reveal" style="--d:2">The book stays yours. A number without a source does not land.</p>
-      <div class="bento">
-        <article class="tile w7 reveal">
-          <div class="viz viz-sheet demo" aria-hidden="true">
-            <div class="sheet">
-              <div class="r h"><span></span><span>A</span><span class="on">B</span><span>C</span></div>
-              <div class="r"><span>2</span><span class="t">Input</span><span class="t n">Value</span><span></span></div>
-              <div class="r cur"><span>3</span><span>Price per unit</span><span class="n sel">4.99</span><span></span></div>
-              <div class="r"><span>4</span><span>Landed cost per unit</span><span class="n">2.1</span><span></span></div>
-              <div class="r"><span>5</span><span>Trade rate</span><span class="n">12.0%</span><span></span></div>
-            </div>
-            <div class="bubble q"><span class="spark">✦</span><span class="typed">Why 4.99?</span></div>
-            <div class="bubble a">The toy price list.<span class="sig"><span class="dot ok"></span>Signed 2 Oct</span></div>
-          </div>
-          <h3>On the cell you have open.</h3>
-          <p>Ask there. The answer is the file, the call, or what was signed. It does not take you to another model.</p>
-        </article>
-        <article class="tile w5 reveal" style="--d:1">
-          <div class="viz viz-quote demo" aria-hidden="true">
-            <div class="prop">
-              <div class="prop-k">From the call · 2 Oct</div>
-              <div class="prop-q">“Landed cost comes in at <mark>2.10</mark> a unit.”</div>
-              <div class="prop-line"><span>Landed cost per unit</span><b class="val got">2.1</b><span class="tag ok">quoted</span></div>
-            </div>
-            <div class="prop gap">
-              <div class="prop-line"><span>Doors</span><b class="val none"></b><span class="tag wait">no source</span></div>
-              <div class="prop-note">Flagged as a gap. No number is proposed.</div>
-            </div>
-          </div>
-          <h3>No source, no number.</h3>
-          <p>A figure it cannot point at, it withholds. The gap stays a gap.</p>
-        </article>
-        <article class="tile w5 reveal">
-          <div class="viz viz-sign demo" aria-hidden="true">
-            <div class="vs-addr">Inputs!B4</div>
-            <div class="vs-name">Landed cost per unit</div>
-            <div class="vs-num">2.1</div>
-            <div class="status">
-              <span class="st un"><span class="st-l"><span class="dot wait"></span><b>Unsigned</b></span><span class="st-s">Nobody stands behind this yet.</span></span>
-              <span class="st ok"><span class="st-l"><span class="dot ok"></span><b>Signed</b> · From the call · 2 Oct 2026</span><span class="st-s"><code>c41e08b97d25</code></span></span>
-            </div>
-            <div class="acts">
-              <span class="pill fill"><span class="spark">✦</span>Fill with Gregory</span>
-              <span class="pill sign">Sign<svg class="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#fff" stroke="#0c0d10" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
-            </div>
-          </div>
-          <h3>You still sign.</h3>
-          <p>Fill can draft where a number came from. The cell changes only when a person decides.</p>
-        </article>
-        <div class="tile w7 scores reveal" style="--d:1">
-          <div><strong>0</strong><span>Writes without you. Nothing applies on its own.</span></div>
-          <div><strong>1</strong><span>Path that can change the workbook. It runs through the gate.</span></div>
-          <div><strong>A quote</strong><span>Or the number does not land. Word for word, from the source.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="connect" class="glow">
-    <div class="wrap">
-      <p class="kicker reveal"><span class="ix">05</span>Connected</p>
-      <h2 class="reveal" style="--d:1">Ask from the tools you already open.</h2>
-      <p class="intro reveal" style="--d:2">The names are the places the work already lives. Gregory connects where a signature has to travel.</p>
-      <div class="flow reveal demo" id="flow" aria-hidden="true">
-        <svg class="flow-svg" id="flow-svg"></svg>
-        <div class="flow-col flow-in">
-          <p class="flow-cap">The sources</p>
-          <span class="node src" data-node="src">Calls</span>
-          <span class="node src" data-node="src">Email</span>
-          <span class="node src" data-node="src">Contracts</span>
-          <span class="node src" data-node="src">PDFs</span>
-          <span class="node src" data-node="src">Data sources</span>
-        </div>
-        <span class="flow-tag tag-in">a quote</span>
-        <div class="flow-mid">
-          <span class="node ai ai1" data-node="claude"><span class="lg"><img src="/media/logos/anthropic.svg" alt=""></span><span class="nm">Claude</span></span>
-          <span class="node ai ai2" data-node="chatgpt"><span class="lg"><img src="/media/logos/openai.svg" alt=""></span><span class="nm">ChatGPT</span></span>
-          <span class="flow-tag tag-ai">read · draft · propose</span>
-          <div class="gate" data-node="gate">
-            <span class="mark"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.2 6 9.2l3.4-3.8"/><path d="M12.4 7h4M4 12.5h12M4 15.6h7.5"/></svg></span>
-            <b>Gregory</b>
-            <small>the signed record</small>
-          </div>
-        </div>
-        <span class="flow-tag tag-out">you decide</span>
-        <div class="flow-col flow-out">
-          <p class="flow-cap">The workbook</p>
-          <span class="node book" data-node="excel"><span class="lg"><img src="/media/logos/microsoftexcel.svg" alt=""></span><span class="nt">Excel<small>OneDrive · Microsoft 365</small></span></span>
-          <span class="node book" data-node="sheets"><span class="lg"><img src="/media/logos/googlesheets.svg" alt=""></span><span class="nt">Google Sheets<small>Google Drive</small></span></span>
-        </div>
-      </div>
-      <div class="connects">
-        <article class="reveal" data-node="claude">
-          <div class="head"><div class="logo"><img src="/media/logos/anthropic.svg" alt=""></div><h3>Claude</h3></div>
-          <p>Paste Gregory in as a connector. It reads what is signed, drafts, and proposes. It never approves, signs, or writes the workbook.</p>
-        </article>
-        <article class="reveal" style="--d:1" data-node="chatgpt">
-          <div class="head"><div class="logo"><img src="/media/logos/openai.svg" alt=""></div><h3>ChatGPT</h3></div>
-          <p>The same door. ChatGPT asks before anything is written into Gregory. The number in the file still waits for you.</p>
-        </article>
-        <article class="reveal" style="--d:2" data-node="excel">
-          <div class="head"><div class="logo"><img src="/media/logos/microsoft.svg" alt=""></div><h3>Microsoft 365</h3></div>
-          <p>Excel is the daily surface. A connected account opens the spreadsheets in OneDrive — your files, a folder, a search.</p>
-        </article>
-        <article class="reveal" data-node="sheets">
-          <div class="head"><div class="logo"><img src="/media/logos/googledrive-color.svg" alt=""></div><h3>Google Drive</h3></div>
-          <p>Choose a Sheet in Drive, or the files already picked for that client. Sheets in, Sheets out. Gregory never converts the file.</p>
-        </article>
-        <article class="reveal" style="--d:1" data-node="excel">
-          <div class="head"><div class="logo"><img src="/media/logos/microsoftexcel.svg" alt=""></div><h3>Excel</h3></div>
-          <p>The book you already run. Reads, proposes, writes back only through the gate.</p>
-        </article>
-        <article class="reveal" style="--d:2" data-node="src">
-          <div class="head"><div class="logo glyph" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.8h6.6L15 6.2v11H5z"/><path d="M11.4 2.8v3.6H15M7.6 10h4.8M7.6 13h3.4"/></svg></div><h3>The sources</h3></div>
-          <p>Calls, email, contracts, PDFs, exports, bank statements, chat, your notes. A proposed number has to point at the words it came from.</p>
-        </article>
-      </div>
-      <div class="data">
-        <p class="kicker reveal">Data sources</p>
-        <h2 class="reveal" style="--d:1">Your data, connected.</h2>
-        <p class="intro reveal" style="--d:2">Accounting, commerce, distributors, sell-through and trade spend. Their reports are read into the month, and a number from them points at the report it came from.</p>
-        <ul class="data-grid reveal" style="--d:3">
-          <li><span class="data-logo"><img src="/media/logos/quickbooks.svg" alt=""><b>QuickBooks</b></span><span class="data-k">Accounting</span></li>
-          <li><span class="data-logo"><img src="/media/logos/shopify.svg" alt=""><b>Shopify</b></span><span class="data-k">Commerce</span></li>
-          <li><span class="data-logo"><img src="/media/logos/amazon.svg" alt=""><b>Amazon</b></span><span class="data-k">Marketplace</span></li>
-          <li><span class="data-logo"><img src="/media/logos/walmart.svg" alt="Walmart"></span><span class="data-k">Retail</span></li>
-          <li><span class="data-logo"><img src="/media/logos/kehe.png" alt=""><b>KeHE</b></span><span class="data-k">Distributor</span></li>
-          <li><span class="data-logo"><img src="/media/logos/unfi.svg" alt="UNFI"></span><span class="data-k">Distributor</span></li>
-          <li><span class="data-logo"><img src="/media/logos/spins.png" alt=""><b>SPINS</b></span><span class="data-k">Sell-through</span></li>
-          <li><span class="data-logo"><img src="/media/logos/crisp.png" alt=""><b>Crisp</b></span><span class="data-k">Retail data</span></li>
-          <li><span class="data-logo"><img src="/media/logos/confido-on-light.svg" alt="Confido"></span><span class="data-k">Trade spend</span></li>
-          <li><span class="data-logo"><img src="/media/logos/drivepoint.svg" alt="Drivepoint"></span><span class="data-k">Planning</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <section id="rules" class="glow">
-    <div class="wrap">
-      <p class="kicker reveal"><span class="ix">06</span>Non-negotiables</p>
-      <h2 class="reveal" style="--d:1">Enforced in code.</h2>
-      <div class="rules-wrap">
-        <div class="rules">
-          <article class="rule reveal"><span class="rule-n">01</span><h3><svg class="ck" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M6.4 10.2 8.8 12.6 13.8 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Nothing writes without approval.</h3><p>The only path that changes a workbook runs through changes a person decided. There is no auto-apply, and no way around the gate.</p></article>
-          <article class="rule reveal" style="--d:1"><span class="rule-n">02</span><h3><svg class="ck" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M6.4 10.2 8.8 12.6 13.8 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>The workbook stays yours.</h3><p>What Gregory leaves in the file uses native features — named ranges, notes, a hidden sheet. No macros, and no add-in required to open it.</p></article>
-          <article class="rule reveal" style="--d:2"><span class="rule-n">03</span><h3><svg class="ck" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M6.4 10.2 8.8 12.6 13.8 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Excel in, Excel out. Sheets in, Sheets out.</h3><p>A model lives on one platform for its whole life. Gregory never converts the file into something the client cannot open.</p></article>
-          <article class="rule reveal" style="--d:3"><span class="rule-n">04</span><h3><svg class="ck" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M6.4 10.2 8.8 12.6 13.8 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>No number without a quote.</h3><p>A proposed value has to point at the source, word for word. What cannot be grounded is flagged as a gap. Approved changes reach the cell as the number you approved.</p></article>
-          <article class="rule reveal" style="--d:4"><span class="rule-n">05</span><h3><svg class="ck" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M6.4 10.2 8.8 12.6 13.8 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Client data stays where the engagement allows.</h3><p>Per-engagement flags control cloud processing and AI use. Calls send the minimum text needed, and client values never appear in logs.</p></article>
-        </div>
-        <figure class="term reveal" style="--d:2">
-          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>gregory · tests/architecture</span></div>
-          <div class="term-body">
-            <p class="tl cmd"><span class="pr" aria-hidden="true">$</span><span class="typed">pytest tests/architecture</span></p>
-            <p class="tl" style="--i:0"><span class="ok" aria-hidden="true">✓</span>test_gate_is_sole_constructor</p>
-            <p class="tl" style="--i:1"><span class="ok" aria-hidden="true">✓</span>test_core_is_pure</p>
-            <p class="tl" style="--i:2"><span class="ok" aria-hidden="true">✓</span>test_adapters_dont_decide</p>
-            <p class="tl" style="--i:3"><span class="ok" aria-hidden="true">✓</span>test_the_web_makes_no_decisions</p>
-            <p class="tl" style="--i:4"><span class="ok" aria-hidden="true">✓</span>test_the_sign_in_never_reaches_the_gate</p>
-            <p class="tl sum" style="--i:5"><span class="ok">passed</span>on every pull request and every push to main. A red run does not deploy.<span class="caret" aria-hidden="true"></span></p>
-          </div>
-        </figure>
-      </div>
-    </div>
-  </section>
-  <section id="who" class="live">
-    <article class="scene scene-wide">
-      <img class="place" src="/media/places/nyc.jpg" alt="Manhattan at dusk, the Empire State Building over the city.">
-      <div class="scene-shade"></div>
-      <div class="wrap">
-      <div class="scene-copy">
-        <p class="badge reveal"><span class="live-dot" aria-hidden="true"></span>Live</p>
-        <h2 class="reveal" style="--d:1">Gregory is live in the grid.</h2>
-        <p class="lede reveal" style="--d:2">Fractional CFOs run it in Excel today. The web app opens to a first group of startups now. Either way, you sign, and it never writes a number itself.</p>
-        <div class="actions reveal" style="--d:3">
-          <a class="btn" href="#contact">Get Gregory</a>
-          <a class="btn ghost" href="mailto:hello@gregory.work">hello@gregory.work</a>
-        </div>
-      </div>
-      </div>
-    </article>
-    <div class="wrap scene-pair doors">
-      <a class="scene reveal" id="for-cfos" href="#contact" data-role="cfo">
-        <img class="place" src="/media/places/tower.jpg" alt="" loading="lazy">
-        <div class="scene-shade"></div>
-        <div class="scene-copy">
-          <p class="path-k">For fractional CFOs</p>
-          <h3>Stay in the grid.</h3>
-          <p>The Excel add-in on every client’s book. Stop chasing sources: the month arrives on its own, and nothing writes without you.</p>
-          <span class="go">Talk to us <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-      <a class="scene reveal" style="--d:1" id="for-startups" href="#contact" data-role="startup">
-        <img class="place" src="/media/places/board.jpg" alt="" loading="lazy">
-        <div class="scene-shade"></div>
-        <div class="scene-copy">
-          <p class="path-k">For startups · Early access</p>
-          <h3>A forecast you can defend.</h3>
-          <p>Connect your store and your books, see what moved each month, and show the board numbers that point at their source. When you hire a CFO, nothing is rebuilt.</p>
-          <span class="go">Get early access <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-    </div>
-  </section>
-  <section id="team" class="contact">
-    <div class="wrap">
-      <div class="built reveal">
-        <p class="built-k">Built by people from</p>
-        <ul class="built-row">
-          <li><img src="/media/logos/mit.svg" alt="MIT" style="--h:30px" loading="lazy"></li>
-          <li><img src="/media/logos/usc.svg" alt="University of Southern California" style="--h:30px" loading="lazy"></li>
-          <li><img src="/media/logos/goldmansachs.svg" alt="Goldman Sachs" style="--h:40px" loading="lazy"></li>
-          <li><img src="/media/logos/moelis.png" alt="Moelis" style="--h:28px" loading="lazy"></li>
-          <li><img src="/media/logos/soros.svg" alt="Soros Fund Management" style="--h:36px" loading="lazy"></li>
-        </ul>
-        <p class="built-y"><strong>20+</strong> years of experience, combined.</p>
-      </div>
-      <div class="contact-grid" id="contact">
-        <div class="contact-copy">
-          <p class="kicker reveal">Talk to us</p>
-          <h2 class="reveal" style="--d:1">We’ll get back to you.</h2>
-          <p class="intro reveal" style="--d:2">Tell us who you are and what you keep the numbers in. One of us writes back.</p>
-          <p class="cross reveal" style="--d:3">Or write to <a href="mailto:hello@gregory.work">hello@gregory.work</a></p>
-        </div>
-        <form class="contact-form reveal" style="--d:2" id="contact-form" data-to="hello@gregory.work" data-subject="Gregory" novalidate>
-          <label class="f"><span>Name</span><input name="name" autocomplete="name" required></label>
-          <label class="f"><span>Work email</span><input type="email" name="email" autocomplete="email" required></label>
-          <label class="f"><span>Company</span><input name="company" autocomplete="organization"></label>
-          <label class="f"><span>I am</span><select name="role">
-            <option value="" selected>Choose one</option>
-            <option value="cfo">A fractional CFO</option>
-            <option value="startup">A startup</option>
-            <option value="team">A finance team</option>
-            <option value="other">Something else</option>
-          </select></label>
-          <label class="f wide"><span>What should we know? <em>Optional</em></span><textarea name="note" rows="4"></textarea></label>
-          <div class="f wide send">
-            <button class="btn" type="submit">Send</button>
-            <p class="form-note" id="form-note" aria-live="polite"></p>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
+    <form id="contact-form" data-to="hello@gregory.work" data-subject="Gregory beta" novalidate>
+      <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <label><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <label><span>Your business</span><input name="company" autocomplete="organization"></label>
+      <label><span>I run</span><select name="role">
+        <option value="" selected>Choose one</option>
+        <option value="brand">A product brand</option>
+        <option value="shop">A shop or a café</option>
+        <option value="cfo">The numbers for others</option>
+        <option value="other">Something else</option>
+      </select></label>
+      <label class="wide"><span>What do you sell? <em>Optional</em></span><textarea name="note" rows="3"></textarea></label>
+      <div class="wide send"><button class="btn" type="submit">Join the beta</button><button class="btn ghost copy" type="button" hidden>Copy the message</button><p id="form-note" aria-live="polite"></p></div>
+    </form>
+
+  </div>
+  <div class="wrap built">
+    <p>Built by people from</p>
+    <ul>
+      <li><img src="/media/logos/mit.svg" alt="MIT" style="--h:26px" loading="lazy"></li>
+      <li><img src="/media/logos/usc.svg" alt="University of Southern California" style="--h:26px" loading="lazy"></li>
+      <li><img src="/media/logos/goldmansachs.svg" alt="Goldman Sachs" style="--h:34px" loading="lazy"></li>
+      <li><img src="/media/logos/moelis.png" alt="Moelis" style="--h:24px" loading="lazy"></li>
+      <li><img src="/media/logos/soros.svg" alt="Soros Fund Management" style="--h:30px" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
 </main>
+
 <footer>
   <div class="wrap">
-    <div class="wordmark" aria-hidden="true">Gregory</div>
-    <div class="foot">
-      <span>© 2026 Gregory</span>
-      <nav aria-label="Pages"><a href="#for-cfos">For CFOs</a><a href="#for-startups">For startups</a><a href="mailto:hello@gregory.work">hello@gregory.work</a></nav>
-    </div>
+    <span>© 2026 Gregory</span>
+    <nav aria-label="Footer"><a href="#the-film">The film</a><a href="#for-cfos">Excel</a><a href="mailto:hello@gregory.work">hello@gregory.work</a></nav>
+    <p>The people in the film and in the pictures are actors from stock clips by Mixkit and Pixabay, and have nothing to do with Gregory. City photographs from Unsplash. Names and logos of other companies belong to them.</p>
   </div>
 </footer>
+<script src="/film.js"></script>
+<script src="/live.js"></script>
 <script src="/site.js"></script>
 <script src="/lens.js"></script>
 </body>

@@ -1,0 +1,68 @@
+/* The film fills its screen. Everything in it is sized by that screen (cqw, cqh), so it reads the same in any window. */
+.reel{container:reel/size;height:100vh;height:100svh}.pins .reel{height:100vh;height:100lvh}
+#film{position:relative;width:100%;height:100%;overflow:hidden;background:#05070c;isolation:isolate;--fs:min(11.6cqw,24cqh,168px);--pad:max(var(--gut),(100cqw - 1200px)/2);--dot:#34c08b;--soft:#dfe4ec;line-height:1.5}
+#film .film,#film .film>video,#film .film img{position:absolute;inset:0;width:100%;height:100%}#film .film picture{display:contents}#film .film{will-change:transform;isolation:isolate}
+/* a video add-on in the browser stays off the film */
+#film .film>:not(picture):not(video){display:none!important}
+#film video,#film .film img{object-fit:cover}#film video{opacity:0}#film video.on{opacity:1}
+/* the shade the words stand on; .deep comes in with the two big lines at the end */
+#film .shade,#film .deep,#film .low{position:absolute;inset:0;pointer-events:none}
+#film .shade{background:linear-gradient(0deg,rgba(4,6,12,.94),rgba(4,6,12,.78) 18%,rgba(4,6,12,.56) 33%,rgba(4,6,12,.20) 46%,rgba(4,6,12,0) 60%);opacity:0}
+/* while the film plays the words are one or two lines at the very bottom, so the shade is short and the picture stays clear */
+#film .low{background:linear-gradient(0deg,rgba(4,6,12,.92),rgba(4,6,12,.82) 11%,rgba(4,6,12,.60) 20%,rgba(4,6,12,.18) 31%,rgba(4,6,12,0) 41%)}
+#film .deep{background:linear-gradient(0deg,rgba(4,6,12,.55),rgba(4,6,12,.62) 30%,rgba(4,6,12,.60) 52%,rgba(4,6,12,.34) 66%,rgba(4,6,12,0) 86%);opacity:0}
+#film .ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top,0px)) var(--pad) calc(clamp(20px,4cqh,40px) + env(safe-area-inset-bottom,0px) + var(--tail))}
+#film .top{display:flex;align-items:center;justify-content:flex-end;gap:10px;height:44px;position:relative;z-index:3}
+.gl{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 18px;border-radius:99px;font-size:15px;font-weight:620;letter-spacing:-.01em;white-space:nowrap;background:rgba(16,20,30,.80);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.gl.rd{width:44px;padding:0}.gl svg{width:22px;height:22px}.gl[hidden]{display:none}
+/* words */
+#film .say{display:grid;align-items:end;font-weight:760;letter-spacing:-.05em;line-height:.94;font-size:var(--fs);margin-left:-.05em}
+#film .say>*{grid-area:1/1;margin:0;font:inherit;white-space:nowrap;width:fit-content}
+#film .say p{margin-bottom:calc(-1*var(--drop,0px));visibility:hidden;letter-spacing:-.04em;transform-origin:0 100%}#film .say p span{display:block;will-change:transform}
+/* the one moment the words stand in the middle, under the light */
+#film .say p.mid{justify-self:center;text-align:center;transform-origin:50% 100%;margin-bottom:calc(25cqh - var(--drop,0px))}
+#film .say p.mid span{position:relative;z-index:0}#film .say p.mid span::before{content:'';position:absolute;z-index:-1;inset:-.55em -1.1em;background:radial-gradient(closest-side,rgba(0,0,0,.66),rgba(0,0,0,.60) 62%,rgba(0,0,0,0))}
+/* the last words are the mark: two bars, and the green dot that completes the second is their full stop */
+#film .last{visibility:hidden}#film .ln{display:flex;align-items:baseline;width:fit-content;position:relative}#film .ln b{font-weight:inherit;padding:0 .06em .08em .05em;margin-bottom:-.08em}
+#film .ln:first-child{width:100%}#film .ln i{position:absolute;left:.07em;right:-.18em;top:.235em;height:.56em;background:#fff;clip-path:inset(0 100% 0 0)}#film .ln:last-child i{right:.46em}
+#film .stop{width:.2em;height:.2em;border-radius:50%;background:var(--dot);margin-left:-.015em}
+/* after the last words: the way in, and the film once more */
+#film .in{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(14px,2.4cqw,28px);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s ease-out,transform .5s var(--ease),visibility 0s .4s}
+#film[data-mode=end] .in{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease-out,transform .5s var(--ease)}
+#film .in .btn{min-height:48px;padding:0 22px;font-size:16px}
+/* for somebody who asked for less motion or less data, and where a browser will not start a film by itself */
+#film .play{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);height:64px;padding:0 28px 0 22px;font-size:18px}#film .play svg{width:26px;height:26px;color:var(--dot)}#film .play span{color:var(--soft);font-weight:540}
+#film .oops{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:calc(50% + 48px);text-align:center;color:#fff;font-size:15px;font-weight:560;text-shadow:0 1px 8px #000}#film .oops[hidden]{display:none}
+.wait{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;z-index:2;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;animation:wait 900ms linear infinite,come 200ms 500ms forwards}.wait[hidden]{display:none}@keyframes wait{to{transform:rotate(1turn)}}@keyframes come{to{opacity:1}}
+/* what plugs into Gregory */
+#film .net{position:absolute;inset:0;z-index:2;pointer-events:none}.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.wires path{fill:none;stroke-linecap:round;opacity:0}.wires .w{stroke:rgba(255,255,255,.80);stroke-width:2}.wires .p{stroke:#4fe0a8;stroke-width:4;filter:drop-shadow(0 0 5px rgba(52,192,139,.9))}
+#film .dot{fill:var(--dot)}
+.pin{position:absolute;display:flex;align-items:center;gap:12px;padding:0 15px;border-radius:22px;background:rgba(10,14,23,.76);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 1px 0 rgba(255,255,255,.14),0 12px 34px rgba(0,0,0,.30);visibility:hidden;will-change:transform,opacity}
+.pin>div{min-width:0}.pin svg,.pin img{width:30px;height:30px;flex:none}.pin b{display:block;font-size:min(20px,1.600cqw);line-height:1.15;font-weight:680;letter-spacing:-.025em}.pin span{display:block;font-size:min(15px,1.150cqw);line-height:1.3;color:var(--soft);white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hub{position:absolute;width:var(--hub);height:var(--hub);border-radius:50%;display:grid;place-items:center;visibility:hidden;will-change:transform}.hub svg{width:50%;height:50%;overflow:visible;filter:drop-shadow(0 2px 14px rgba(0,8,6,.85)) drop-shadow(0 0 3px rgba(0,8,6,.7))}
+.pin[data-k=xero] img{width:46px;height:auto}
+/* the news. The red belongs to the television, not to Gregory. No channel is named */
+#film .tv{position:absolute;inset:0;z-index:2;pointer-events:none;visibility:hidden;will-change:transform,opacity;overflow:hidden}
+.tv .bar{position:absolute;left:var(--x);right:var(--x);bottom:var(--b);display:grid;justify-items:start}
+.t1{display:flex;align-items:center;gap:9px;height:38px;padding:0 0 0 14px;background:#b80f1f;color:#fff;font-size:17px;font-weight:740;letter-spacing:.01em;text-transform:uppercase}.t1 i{width:10px;height:10px;border-radius:50%;background:#fff}.t1 b{display:flex;align-items:center;height:100%;padding:0 18px;margin-left:5px;background:#fff;color:#b80f1f;font-weight:780}
+.t2{width:100%;background:#fff;color:#0b1020;padding:7px 22px 11px;overflow:hidden}.t2 span{display:block;font-size:min(68px,5.000cqw,9cqh);line-height:1.08;font-weight:780;letter-spacing:-.045em;white-space:nowrap}
+.t3{width:100%;background:#101f45;color:#fff;padding:9px 23px 11px}.t3 span{font-size:min(26px,2.200cqw);line-height:1.2;font-weight:620;letter-spacing:-.018em;white-space:nowrap}
+.t4{width:100%;height:34px;background:#070d1f;color:#e9edf6;overflow:hidden;font-size:16px;line-height:34px;font-weight:560}.t4 div{display:flex;width:max-content;padding-left:23px}.t4 span{padding-right:26px;margin-right:26px;position:relative;white-space:nowrap}.t4 span::after{content:"";position:absolute;right:-3px;top:14px;width:6px;height:6px;border-radius:50%;background:#e0404e}
+#film [data-n]{font-style:normal}
+@media(hover:hover) and (pointer:fine){.gl{transition:background-color 160ms}.gl:hover{background:rgba(44,50,64,.75)}}
+@media(prefers-reduced-transparency:reduce){.gl,.pin{background:#121722;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@container reel (max-width:1100px){.pin{gap:8px;padding:0 10px}.pin svg,.pin img{width:24px;height:24px}.pin[data-k=xero] img{width:40px}}
+/* a small frame, or a tall one: a phone, or a tablet held upright */
+@container reel (max-width:820px){#film{--fs:min(15cqw,24cqh)}
+.pin{border-radius:15px;padding:0 5px;gap:6px;justify-content:center}.pin svg,.pin img{width:18px;height:18px}.pin b{font-size:14px;font-weight:660;letter-spacing:-.03em}.pin span{display:none}.wires .w{stroke-width:1.500}.wires .p{stroke-width:3}
+.t1{height:30px;font-size:13px}.t1 b{padding:0 12px}.t2{padding:5px 14px 8px}.t3{padding:6px 15px 8px}.t3 span{font-size:max(14px,2.200cqw)}.t4{height:28px;line-height:28px;font-size:13px}.t4 div{padding-left:15px}.t4 span::after{top:11px}}
+@container reel (max-aspect-ratio:4/5){#film{--fs:min(18.6cqw,14cqh)}
+#film .low{background:linear-gradient(0deg,rgba(4,6,12,.92),rgba(4,6,12,.85) 15%,rgba(4,6,12,.68) 25%,rgba(4,6,12,.28) 34%,rgba(4,6,12,0) 45%)}
+#film .shade{background:linear-gradient(0deg,rgba(4,6,12,.96),rgba(4,6,12,.82) 27%,rgba(4,6,12,.60) 40%,rgba(4,6,12,.18) 53%,rgba(4,6,12,0) 64%)}
+#film .deep{background:linear-gradient(0deg,rgba(4,6,12,.55),rgba(4,6,12,.62) 36%,rgba(4,6,12,.48) 54%,rgba(4,6,12,0) 78%)}
+.pin[data-k=xero] img{width:36px}.pin[data-k=sheets] b{font-size:0}.pin[data-k=sheets] b::after{content:"Sheets";font-size:13px}.pin b{font-size:12.500px}.pin{padding:0 3px;gap:5px}
+.tv .bar{left:0;right:0}.t2 span{font-size:min(7.950cqw,50px)}.t3 span{font-size:min(4.300cqw,24px);letter-spacing:-.025em}
+#film[data-p='1'] .say p{white-space:normal;text-wrap:balance;width:100%;line-height:1}#film .in .btn{flex:1 1 100%}}
+@container reel (max-aspect-ratio:4/5) and (max-height:640px){.t4{display:none}}
+html:not(.js) .reel{display:none}
+@media print{.reel{display:none}}

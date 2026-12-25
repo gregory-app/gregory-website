@@ -446,28 +446,18 @@ test("a lens is never chained: backdrop-filter is var(--lg-lens, <the blur>) and
   assert.equal(checked, lensed.length);
 });
 
-test("the header spans the window, so it alone names its bottom edge, and the edge does not pass to what it holds", () => {
-  const rules = cssRules();
-  const header = rules.filter((r) => r.head === "header");
-  assert.ok(header.some((r) => decl(r.body, "--lens-edge") === "bottom"));
-  for (const r of rules) {
-    if (decl(r.body, "--lens-edge") !== null && !r.head.startsWith("@property")) assert.equal(r.head, "header");
-  }
-  const prop = rules.find((r) => r.head === "@property --lens-edge");
-  assert.ok(prop, "no @property for --lens-edge");
-  assert.equal(decl(prop.body, "inherits"), "false");
+test("the bar floats clear of the window's edges, so no glass names an edge of its own", () => {
+  for (const r of cssRules()) assert.equal(decl(r.body, "--lens-edge"), null, `${r.head} names an edge`);
 });
 
 test("a lensed piece thins its own fill only where it floats, and only where transparency is wanted", () => {
   const thinned = cssRules().filter((r) => r.head.includes("[data-lens]"));
-  assert.ok(thinned.length >= 3, thinned.map((r) => r.head).join(" | "));
+  assert.ok(thinned.length >= 1, thinned.map((r) => r.head).join(" | "));
   for (const r of thinned) {
     for (const s of r.sels) {
-      const base = s.split("[data-lens]")[0].replace(/\.scrolled$/, "");
+      const base = s.split("[data-lens]")[0];
       assert.ok(lensed.includes(base), `${s} thins glass that does not bend`);
     }
     assert.ok(r.at.some((a) => /prefers-reduced-transparency:\s*no-preference/.test(a)), `${r.head} thins under reduced transparency`);
-    // the chips float over the pane's shot only above 900px; below it they sit under it, on the page
-    if (r.head.startsWith(".chip")) assert.ok(r.at.some((a) => /min-width:\s*901px/.test(a)), `${r.head} thins on a phone`);
   }
 });

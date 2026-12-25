@@ -1,5 +1,5 @@
 // The lens, ported from the web app's liquidGlass.ts (3 Nov 2026). In Chromium each piece of glass
-// that floats over the page (the sticky header, the hero's chips, the badges, the ghost buttons)
+// that floats over the page (the bar, the ghost buttons)
 // gets one SVG filter drawn to its size. Near the rim the backdrop is read from further in, so what
 // is behind bends there and stays sharp; the middle frosts so the words on the glass read; then the
 // colour is lifted. All of it is one filter, alone in backdrop-filter: Chrome drops a url() that is
@@ -9,8 +9,8 @@
 (function () {
   "use strict";
 
-  // What bends. The nav capsule does not: the header's own backdrop is its backdrop root.
-  var LENSED = "header, .chip, .badge, .btn.ghost";
+  // What bends.
+  var LENSED = ".nav, .btn.ghost";
   // The rim that bends, in px, at most; and at most this share of the shorter side.
   var BAND_MAX = 24;
   var BAND_SHARE = 0.34;

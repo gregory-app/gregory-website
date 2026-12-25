@@ -1,85 +1,98 @@
 # gregory.work
 
-Marketing site for Gregory — the AI on the cell. Ask it in Excel. It
-answers from the file and what is signed, and it never writes the model
-itself. One static page, no build step (`index.html`): the hero, the pane in Excel,
-the web app, the month, why it stays open, what it connects, the rules, and two doors —
-for fractional CFOs and for startups — before who built it and the form. `cfos/` and
-`startups/` only forward to those doors (`/#for-cfos`, `/#for-startups`): the site was
-two pages for a day (6 October 2026) and a link may have gone out.
+The public site of Gregory: one static page, no build step. It is for the owners of small product brands and
+shops. The page is a run of full screens: the first words over a city, a film, three made-up owners, the app, its parts
+one by one, and a way to join the beta.
 
-The page links `/site.css` and `/site.js`, so styles and motion live in their own
-files. Paths are absolute (`/media/…`); preview with a server at the repo root
-(`python3 -m http.server`), not by opening the file.
+Everything here is public, the history included. Never a real customer's name, figures or files.
 
-**The form** at the bottom of the page (`#contact-form`) posts JSON (name,
-email, company, role, note, page) to the URL in its `data-endpoint` attribute
-when one is set. Without one it opens the visitor's own email app addressed to
-`data-to`, so nothing goes to a third party until an endpoint is chosen.
+| | |
+|---|---|
+| `index.html` | the page, finished and readable by itself |
+| `site.css`, `site.js` | its look and its screens; the bar, the cities behind the first words, the form |
+| `live.js`, `live.css` | what moves under the scroll, and the live cards and charts |
+| `film.css`, `film.js` | the film on its screen |
+| `lens.js` | the glass that bends what is behind its rim (Chromium only; elsewhere a blur) |
+| `media/film/` | the film and the quiet cities behind the first screen, each in a wide and a tall cut |
+| `media/app/` | pictures of the app, taken by one command (below), and where each mark stands in them (`overview.json`) |
+| `media/people/`, `media/cities/` | stills from the film, two evening city photographs, and a street out of focus |
+| `media/logos/` | the services' own logo files, as they came. Square and the warehouse are plain drawings |
+| `cfos/`, `startups/` | old addresses, still working: they forward to Excel and to the form |
 
-**Shots.** `media/*.png` are the Excel pane (640×1440, the pane harness in
-`gregory-app/gregory`); `media/web/*.webp` are the web app on the synthetic demo
-practice (`make demo-web`). `media/logos/` holds the tools' marks and, for "Built by
-people from", MIT, USC, Goldman Sachs, Moelis and Soros Fund Management (Wikimedia
-Commons files, shown in white). Never a real client's file: this is a public page.
+Preview with a server at the root (paths are absolute): `python3 -m http.server`. That server cannot send part of a
+file, so jumping inside the film works only on the real site or on a server that can.
 
-The page is a dark stage: a display headline, a living aurora, and the
-pane floating in it. Emerald is still a signature. Aurora is still Gregory.
+## The screens and the scroll
 
-Motion has three rules. The colour moves only in the hero (a WebGL canvas of
-the pane's four aurora tones, with the old CSS glows when WebGL is
-unavailable) and on Gregory's own marks (the ✦, the gate's ring). Every loop
-pauses when it scrolls off screen. Under reduced motion, and with no script,
-each demo rests on its finished state. The toy numbers in the demos are the
-pane harness's own: Inputs!B3 4.99, B4 2.1, B5 12.0%, Cash 66,082 and +120
-for 1% on price. The "Enforced in code" terminal names real tests in
-`gregory-app/gregory`'s `tests/architecture`. Rename one there, and rename it here.
+- Inside a `.group` the next screen slides over the one before. A `.long` one holds still while it plays out: the three
+  owners go past sideways, and the app grows until it fills the window, draws itself and scrolls.
+- `live.js` puts `.pins` on the page when it may do this. For less motion, in a window lower than 560 px (a phone on its
+  side) and without script, the same screens simply follow one another and every chart stands finished.
+- A screen is as tall as a phone's window ever gets, and its content as short (`--tail`), so a browser's bars hide nothing.
+- What nobody can see does not move, and the button on the first screen holds everything still.
+- The links go to `.at` marks, which stand in the flow where a screen that sticks cannot.
 
-**The glass** is the web app's liquid glass (3 November 2026, recorded in
-`gregory-app/gregory` at `docs/decisions/2026-11-03-the-glass-catches-the-light.md`),
-in its dark values: the tokens at the top of `site.css`. Islands (the nav
-capsule, the badges, the hero's chips) and lenses (the ghost buttons, the lit nav
-link, the lit tab pill) draw a crisp line of light along their top and a 1.5px
-ring at the rim, bright where the light enters at the top left and where it
-leaves at the bottom right (`--specular`, masked to the edge, under the words).
-The white pills are beads, shaded low inside. Under the finger a button, a tab
-pill or a door's pill settles (`scale(.97)`) and the lens glows from inside, in
-0.12s; hover lifts a button or a card only where a pointer hovers. Cards keep
-their face, with no glass, and take a line of light along their top and left;
-form fields stay plain. This pass adds no light that follows the pointer inside
-a button, no colour that moves, and no `saturate()` above 1.6.
+## The live cards
 
-**The lens** (`lens.js`, ported from the app's `liquidGlass.ts`): in Chromium the
-glass that floats over the page (the sticky header, the hero's chips, the badges,
-the ghost buttons) bends what is behind its rim, as on iOS and apple.com. Each gets
-one SVG filter drawn to its size, from a map of its rounded rectangle: near the rim
-the backdrop is read from further in and stays sharp, the middle frosts
-(`--lens-frost`), the colour lifts (`saturate` 1.6). The filter stands alone in
-`backdrop-filter` (`var(--lg-lens, <the blur>)`): Chrome drops a `url()` chained with
-`blur()` or `saturate()`, and markup parsed as HTML makes no SVG filter, so it is built
-with `createElementNS`. The header spans the window, so only its bottom edge bends
-(`--lens-edge: bottom`, which does not pass to what the header holds); the nav
-capsule inside it has none, since the header's own backdrop is its backdrop root.
-While lensed (`[data-lens]`) the header, and the chips where they float over the
-pane's shot (above 900px), thin their fill so the bent rim shows. While a piece
-resizes it keeps the blur, and gets its lens 150 ms after it holds still; only the
-band-deep ring of each map is worked out. A person who asks for less transparency
-gets the blur at once, and the lens back when they stop asking. Safari and Firefox
-read no SVG filter there and should keep the blur (not yet seen). The lens reads at
-once over words and photos, and barely over the dark hero. Tests, run by hand (the
-deploy runs none): `node --test tests/*.test.js`.
+The cards and charts on the page are the app's own, drawn again in `live.js` and `live.css` so they can move and be
+touched: drag the coats, open a line of the week, pick a month, point at a dollar. Their figures are the made-up books in
+`scripts/pictures/seed.py`; change both together. When the app's cards change, retake the pictures and set
+`scripts/pictures/app-cards/` beside the page.
 
-Before and after, dark, at 1440 and 390, with the parts at 3x, all under reduced
-motion so the hero holds one frame, and the lens off and on in one frame:
-`docs/evidence/site-glass-2026-11-03-*.png`. Pages publishes `docs/` and `tests/`
-with the rest of the root; `robots.txt` keeps crawlers out of both. Not yet seen:
-Safari, a real finger on a phone, a slow phone's scroll under the lensed header,
-and forced colours.
+The app's Overview is not drawn again. It is two pictures of the real page, with and without its marks, and
+`overview.json` says where each mark stands, so the real pixels draw themselves.
 
-Served by GitHub Pages at https://gregory.work (custom domain via `CNAME`).
+## The film
 
-**This repo is the source of truth for the pages.** Edit them here and
-push to `main` to deploy. There is no second copy to keep in sync: the product
-repo (`gregory-app/gregory`) carries a pointer at `site/README.md`
-and nothing else. It held a duplicate of the page until 2026-09-04, which
-drifted three commits behind this one before it was removed.
+89 seconds, 60 frames a second, H.264, on a screen of its own: `film-wide.mp4` (1920x1080, 40 MB) and, on a phone,
+`film-tall.mp4` (780x1690, 26 MB). GitHub refuses a file over 100 MB, and every version ever committed stays in the
+history, so replace these rarely.
+
+- **It plays by itself, without sound,** once half of it is on the screen, and waits when it is scrolled past, covered
+  or in a hidden tab. The bar steps back while it plays. A button pauses it, and a pause somebody pressed is kept. At the end it offers the way in and "Play again".
+- **The page comes first.** Nothing of the film loads until somebody reaches it. For less motion or less data, and in a
+  browser that will not start it, there is a Play button instead. If it does not load, it says so and the page stays whole.
+- **Everything over the film is HTML,** drawn from the film's clock in `film.js` (`SAY` for the lines, `T` for the
+  moments) and sized by its screen, so a word can change without a new film.
+- **The sound is in the files and off.** `SOUND` in `film.js` brings it back, with its button and the `m` key.
+- **Behind the first words** a short loop of cities (5 to 7 MB) moves slowly, once the page has loaded. It is skipped for
+  less motion and less data, and has a button that holds it still.
+
+Sam, Jim and Lauren, their shops and every figure are made up, and the page says so. The people are actors from stock
+clips (Mixkit, Pixabay). The city photographs are from Unsplash.
+
+## The pictures of the app
+
+```bash
+scripts/pictures/retake.sh ~/gregory
+```
+
+It copies the app's released code (`origin/main` as last fetched) to a temporary folder, builds it, fills a throwaway
+database with three made-up companies (`seed.py`), and takes every picture (`shoot.py`), dark and at dusk, with the app's own cards beside them in
+`scripts/pictures/app-cards/`, which git leaves out. About three
+minutes. One picture alone: `scripts/pictures/retake.sh ~/gregory origin/main overview`.
+
+Every figure in them was worked out by the app from the made-up books, shop and warehouse lists. No AI model is called:
+the answer on the Ask screen is word for word the one the app gives from the books alone. If a screen's words change, `shoot.py` stops
+and names the card it could not find. When a picture changes shape, change its `width` and `height` in `index.html`.
+
+`media/share.jpg` is what a link to the site shows: `python scripts/pictures/share.py`, with the site being served.
+
+## The form
+
+`#contact-form` posts JSON (`name`, `email`, `company`, `role`, `note`, `page`) to the address in its `data-endpoint`,
+when it has one. Without one it opens the visitor's own email, filled in and addressed to `data-to`, and offers the
+message to copy. Nothing goes to a third party until an endpoint is chosen.
+
+## The look
+
+Dark, always. Few words, pictures first. One accent, emerald `#34c08b`; the system's own font; every button a pill.
+Words read at 4.5:1 or better over any picture. Glass is for what floats: the bar and the see-through buttons. In
+Chromium `lens.js` gives each one SVG filter drawn to its size, alone in `backdrop-filter` (Chrome drops a `url()` chained
+with `blur()`). Tests: `node --test tests/*.test.js`.
+
+## Putting it live
+
+GitHub Pages serves this repository at https://gregory.work (`CNAME`). A push to `main` publishes it
+(`.github/workflows/pages.yml`). When GitHub's own runners take no jobs, start that workflow by hand and name another
+runner. `docs/`, `tests/` and `scripts/` are published with the rest; `robots.txt` keeps search engines out of them.
