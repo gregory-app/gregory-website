@@ -137,6 +137,11 @@ def main() -> int:
             parts = {}
             for name, size, scale, phone, width in (("overview", (1440, 1200), 2, False, 2880), ("overview-phone", (390, 1500), 3, True, 1080)):
                 page = cam.page("sam", "/companies/{id}", size=size, scale=scale, phone=phone)
+                # end the picture under a whole card, never through one
+                bank = card(page, "In the bank")
+                size = (size[0], round(bank["y"] + bank["height"]) + 20)
+                page.set_viewport_size({"width": size[0], "height": size[1]})
+                page.wait_for_timeout(900)
                 save(page.screenshot(animations="disabled"), name, width)
                 parts[name] = page.evaluate(
                     """([marks, W, H]) => marks.flatMap(([how, find]) => [...document.querySelectorAll(find)].map((e) => {

@@ -47,19 +47,11 @@
       function at(v) {
         var p = v / 180; r.value = v; free.style.width = p * 100 + "%"; wait.style.clipPath = "inset(0 " + p * 100 + "% 0 0)";
         w.textContent = k.textContent = num(180 - v); sum.textContent = usd((180 - v) * 68);
-        foot.textContent = v < 1 ? "Drag to free them." : v > 179 ? "All 180 coats can go to Seattle." : num(v) + " coats can go to Seattle.";
+        foot.textContent = v < 1 ? "Drag to free them." : v > 179 ? "All 180 coats can go to Seattle." : num(v) + (v < 2 ? " coat" : " coats") + " can go to Seattle.";
       }
       ["pointerdown", "keydown"].forEach(function (n) { r.addEventListener(n, function () { touched = true; }); });
       r.addEventListener("input", function () { at(+r.value); });
       return { go: function () { later(900, function () { run(2200, function (p) { if (!touched && !calm) at(Math.sin(Math.PI * smooth(p)) * 118); }); }); } };
-    },
-    // press a line and it opens
-    week: function (el) {
-      var all = $$("button", el), touched = false;
-      kids($$("ul > li", el).filter(function (li) { return li.parentElement.parentElement === el; }));
-      function open(b, on) { all.forEach(function (o) { o.setAttribute("aria-expanded", String(o === b && on)); }); }
-      all.forEach(function (b) { b.addEventListener("click", function () { touched = true; open(b, b.getAttribute("aria-expanded") !== "true"); }); });
-      return { go: function () { later(1100, function () { if (!touched) open(all[1], true); }); } };
     },
     // a question typed, thought about, answered
     ask: function (el) {
@@ -133,18 +125,6 @@
       cols.addEventListener("pointerleave", function () { pick(12); }); pick(12);
       return { go: function () { later(700, function () { run(1500, function (p) { if (!cols.matches(":hover,:focus-within")) pick(Math.round(p * 12)); }); }); } };
     },
-    // the three first questions, one after the other, until somebody picks
-    first: function (el) {
-      var tabs = $$(".pick [role=tab]"), all = $$(":scope > div", el), touched = false;
-      $$(".cents, .ups, .left", el).forEach(function (b) { kids($$(":scope > i, :scope > li", b)); });
-      function show(k, focus) { tabs.forEach(function (t, i) { t.setAttribute("aria-selected", String(i === k)); t.tabIndex = i === k ? 0 : -1; }); all.forEach(function (d, i) { d.classList.toggle("on", i === k); d.setAttribute("aria-hidden", String(i !== k)); }); el.setAttribute("aria-labelledby", tabs[k].id); if (focus) tabs[k].focus(); }
-      tabs.forEach(function (t, k) {
-        t.addEventListener("click", function () { touched = true; show(k); });
-        t.addEventListener("keydown", function (e) { var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; touched = true; if (step) { e.preventDefault(); show((k + step + 3) % 3, true); } });
-      });
-      show(0);
-      return { go: function () { if (calm) return; [1, 2, 0].forEach(function (k, i) { later(3400 * (i + 1), function () { if (!touched && !root.classList.contains("still")) show(k); }); }); } };
-    },
     // the lines between what it reads and what you see
     net: function (el) {
       var s = $(".lines", el), core = $(".core", el), from = $$(".from li", el);
@@ -169,6 +149,8 @@
     },
     vows: function (el) { $$("li", el).forEach(function (li, k) { $$("svg *", li).forEach(function (p) { p.style.setProperty("--k", k); }); }); return {}; }
   };
+  // the drawn scenes and their cards are in scenes.js
+  Object.assign(live, window.scenes.cards({ $: $, $$: $$, cl: cl, mix: mix, io: io, smooth: smooth, usd: usd, num: num, svg: svg, kids: kids, run: run, later: later, calm: calm, root: root }));
   var cards = $$("[data-live]").map(function (el) { var c = {}; try { c = live[el.dataset.live](el) || {}; } catch (e) { console.error(e); } c.el = el; return c; });
 
   /* ---- the money that slips out: dots run from shop to warehouse to books, and some fall in the gaps */
@@ -212,6 +194,8 @@
     }).catch(function () {});
   })();
 
+  var crowd = $(".team"), floor = window.scenes.team($(".stay", crowd), calm);
+
   /* ---- the scroll */
   var scenes = $$(".scene, .long, .last-one"), track = $(".track"), rail = $(".rail"), panels = $$(".panel"), dots = $$(".dots i"), grow = $(".grow"), win = $(".window"), over = $(".title"), pins = false, queued = false;
   scenes.forEach(function (s) {
@@ -224,7 +208,7 @@
   function reach(e) { if (!e.classList.contains("wait-go")) return; e.classList.remove("wait-go"); cards.forEach(function (c) { if (!c.gone && c.go && c.el.closest(".wait-go") === null && e.contains(c.el)) { c.gone = true; c.go(); } }); }
   function look() {
     queued = false; var vh = innerHeight;
-    var want = !calm && vh >= 560; if (want !== pins) { pins = want; root.classList.toggle("pins", pins); if (!pins) { rail.style.transform = ""; win.style.cssText = ""; sheet.style.transform = ""; over.style.cssText = ""; } }
+    var want = !calm && vh >= 560; if (want !== pins) { pins = want; root.classList.toggle("pins", pins); if (!pins) { rail.style.transform = ""; win.style.cssText = ""; sheet.style.transform = ""; over.style.cssText = ""; } floor.size(); }
     var cinema = false;
     scenes.forEach(function (s) {
       var r = s.getBoundingClientRect(), hid = 0;
@@ -235,6 +219,11 @@
       if (part > 0.42 && s !== track) reach(s);
       if (s.classList.contains("reel") && window.film) { window.film.see(part); if (part > 0.9 && window.film.state === "film" && !window.film.A.paused) cinema = true; }
     });
+    // what is drawn draws only while it is seen
+    cards.forEach(function (c) { if (c.see) { c.on = c.on || c.el.closest(".scene"); c.see(c.on._part > 0.02 && !document.hidden); } });
+    // the floor of people folds into one
+    var q = crowd.getBoundingClientRect(), fold = pins ? cl(-q.top / (q.height - vh)) : 0;
+    floor.see(crowd._part > 0 && !document.hidden, fold); crowd.classList.toggle("folding", fold > 0.27); crowd.classList.toggle("one", fold > 0.66);
     // the three owners go past sideways, and each holds a moment
     var t = track.getBoundingClientRect(), n = panels.length;
     if (pins) {

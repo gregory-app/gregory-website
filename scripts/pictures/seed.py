@@ -185,6 +185,7 @@ def sam(seed) -> str:
     shop(seed, eid)
     warehouse(seed, eid, "Warehouse")
     seed.api.post(f"/engagements/{eid}/start/objectives", {"measure": "sales", "kind": "aim", "direction": "up", "level": 110_000})
+    demo.freeze_the_forecasts(seed, eid)  # Gregory's own twelve months ahead, as the night draws them
     return eid
 
 

@@ -1,8 +1,9 @@
 # gregory.work
 
 The public site of Gregory: one static page, no build step. It is for the owners of small product brands and
-shops. The page is a run of full screens: the first words over a city, a film, three made-up owners, the app, its parts
-one by one, and a way to join the beta.
+shops. The page is a run of full screens: the first words over a city, a big brand's floor of people folding into one
+mark, a film, three owners, the jobs Gregory does one by one (boxes, shop, ads, weather, news), the model, the agents,
+the app, and a way to join the beta.
 
 Everything here is public, the history included. Never a real customer's name, figures or files.
 
@@ -11,21 +12,23 @@ Everything here is public, the history included. Never a real customer's name, f
 | `index.html` | the page, finished and readable by itself |
 | `site.css`, `site.js` | its look and its screens; the bar, the cities behind the first words, the form |
 | `live.js`, `live.css` | what moves under the scroll, and the live cards and charts |
+| `scenes.js`, `scenes.css` | the team's screens: the drawn ones (people, shelves, rain) and the cards on them |
 | `film.css`, `film.js` | the film on its screen |
 | `lens.js` | the glass that bends what is behind its rim (Chromium only; elsewhere a blur) |
 | `media/film/` | the film and the quiet cities behind the first screen, each in a wide and a tall cut |
 | `media/app/` | pictures of the app, taken by one command (below), and where each mark stands in them (`overview.json`) |
 | `media/people/`, `media/cities/` | stills from the film, two evening city photographs, and a street out of focus |
 | `media/logos/` | the services' own logo files, as they came. Square and the warehouse are plain drawings |
-| `cfos/`, `startups/` | old addresses, still working: they forward to Excel and to the form |
+| `cfos/`, `startups/` | old addresses, still working: they forward to "Your current models" and to the form |
 
 Preview with a server at the root (paths are absolute): `python3 -m http.server`. That server cannot send part of a
 file, so jumping inside the film works only on the real site or on a server that can.
 
 ## The screens and the scroll
 
-- Inside a `.group` the next screen slides over the one before. A `.long` one holds still while it plays out: the three
-  owners go past sideways, and the app grows until it fills the window, draws itself and scrolls.
+- Inside a `.group` the next screen slides over the one before. A `.long` one holds still while it plays out: the
+  crowd folds into the mark, the three owners go past sideways, and the app grows until it fills the window, draws itself
+  and scrolls.
 - `live.js` puts `.pins` on the page when it may do this. For less motion, in a window lower than 560 px (a phone on its
   side) and without script, the same screens simply follow one another and every chart stands finished.
 - A screen is as tall as a phone's window ever gets, and its content as short (`--tail`), so a browser's bars hide nothing.
@@ -35,12 +38,18 @@ file, so jumping inside the film works only on the real site or on a server that
 ## The live cards
 
 The cards and charts on the page are the app's own, drawn again in `live.js` and `live.css` so they can move and be
-touched: drag the coats, open a line of the week, pick a month, point at a dollar. Their figures are the made-up books in
+touched: drag the coats, press a shelf, pick a day, move the forecast, say yes to an agent. Their figures are the example books in
 `scripts/pictures/seed.py`; change both together. When the app's cards change, retake the pictures and set
 `scripts/pictures/app-cards/` beside the page.
 
 The app's Overview is not drawn again. It is two pictures of the real page, with and without its marks, and
 `overview.json` says where each mark stands, so the real pixels draw themselves.
+
+The model's twelve months are the app's own forecast of those books (Analytics, Download), and its three sliders use the
+shares of sales in that file's Settings. The ads, weather and news figures are examples, drawn by hand in `scenes.js`.
+
+**What is live and what is not is on each screen** (`.now`): "Working today" only for what the released app does, "Next to
+join" for the rest. When a job is released, change its line.
 
 ## The film
 
@@ -58,8 +67,8 @@ history, so replace these rarely.
 - **Behind the first words** a short loop of cities (5 to 7 MB) moves slowly, once the page has loaded. It is skipped for
   less motion and less data, and has a button that holds it still.
 
-Sam, Jim and Lauren, their shops and every figure are made up, and the page says so. The people are actors from stock
-clips (Mixkit, Pixabay). The city photographs are from Unsplash.
+Sam, Jim and Lauren, their shops and every figure are examples: never present them as customers, reviews or results. The
+people are actors from stock clips (Mixkit, Pixabay). The city photographs are from Unsplash.
 
 ## The pictures of the app
 

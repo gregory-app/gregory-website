@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={"width": 1200, "height": 630}, reduced_motion="reduce")
     page.goto(base, wait_until="networkidle")
-    page.add_style_tag(content=".nav nav,.nav .btn,.hello .btn,#rest,.reel{display:none!important}.nav{background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;top:26px!important}.nav::after{display:none}#door{height:630px!important}.hello{padding-bottom:44px!important}h1{font-size:148px!important}.hello p{font-size:26px!important;margin-bottom:0!important}")
+    page.add_style_tag(content=".nav nav,.nav .btn,.hello .btn,#rest,.down,.reel{display:none!important}.nav{background:none!important;box-shadow:none!important;backdrop-filter:none!important;padding:0!important;top:26px!important}.nav::after{display:none}#door{height:630px!important}.hello{padding-bottom:44px!important}h1{font-size:132px!important}.hello p{font-size:26px!important;margin-bottom:0!important}")
     page.wait_for_timeout(500)
     page.screenshot(path=str(Path(__file__).resolve().parents[2] / "media" / "share.jpg"), type="jpeg", quality=88)
     browser.close()
