@@ -213,10 +213,10 @@ window.scenes = (function () {
         function to(i, ms) { ROW = rows[0].li.offsetHeight; at = i; ul.style.transition = ms ? "transform " + ms + "ms cubic-bezier(.22,.7,.1,1)" : "none"; ul.style.transform = "translate3d(0," + (box.clientHeight / 2 - (i + 0.5) * ROW) + "px,0)"; }
         function find(k, from) { for (var i = from; i < rows.length; i++) if (rows[i].k === k) return i; return -1; }
         function pick(k, far) {
-          choose(tabs, k); clearTimeout(timer); rows.forEach(function (r) { r.li.classList.remove("hit"); }); so.classList.add("wait");
+          choose(tabs, k); clearTimeout(timer); rows.forEach(function (r) { r.li.classList.remove("hit"); }); so.classList.add("turning");
           var lap = rows.length / 4, next = find(k, at + (far ? 24 : 7)); if (next < 0 || next > rows.length - 8) { to(at % lap + lap * 0, 0); box.offsetHeight; next = find(k, at + 7); }
           to(next, calm ? 0 : far ? 2600 : 1500);
-          timer = h.later(far ? 2100 : 1100, function () { rows[next].li.classList.add("hit"); head.textContent = OURS[k][0]; so.textContent = OURS[k][1]; so.classList.remove("wait"); });
+          timer = h.later(far ? 2100 : 1100, function () { rows[next].li.classList.add("hit"); head.textContent = OURS[k][0]; so.textContent = OURS[k][1]; so.classList.remove("turning"); });
         }
         tabs.forEach(function (b, k) { b.addEventListener("click", function () { touched = true; pick(k); }); });
         addEventListener("resize", function () { if (at) to(at, 0); });

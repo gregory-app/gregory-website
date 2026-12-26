@@ -98,7 +98,7 @@ html:not(.js) .jobs li { height: auto; }
 .stream li.hit { color: #fff; }
 .stream li.hit::before { transform: none; margin: 0 12px 0 0; }
 .why .so { min-height: 2.8em; margin-top: 10px; font-size: 19px; line-height: 1.4; color: #e6eaf1; text-wrap: balance; transition: opacity .35s ease, transform .5s var(--ease); }
-.why .so.wait { opacity: 0; transform: translateY(8px); }
+.why .so.turning { opacity: 0; transform: translateY(8px); }
 .why .head { max-width: none; margin-top: 18px; font-size: 25px; letter-spacing: -.03em; line-height: 1.15; }
 
 /* ---- the model */

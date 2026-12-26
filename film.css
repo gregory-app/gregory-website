@@ -33,7 +33,7 @@
 /* for somebody who asked for less motion or less data, and where a browser will not start a film by itself */
 #film .play{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);height:64px;padding:0 28px 0 22px;font-size:18px}#film .play svg{width:26px;height:26px;color:var(--dot)}#film .play span{color:var(--soft);font-weight:540}
 #film .oops{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:calc(50% + 48px);text-align:center;color:#fff;font-size:15px;font-weight:560;text-shadow:0 1px 8px #000}#film .oops[hidden]{display:none}
-.wait{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;z-index:2;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;animation:wait 900ms linear infinite,come 200ms 500ms forwards}.wait[hidden]{display:none}@keyframes wait{to{transform:rotate(1turn)}}@keyframes come{to{opacity:1}}
+#film .wait{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;z-index:2;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;animation:wait 900ms linear infinite,come 200ms 500ms forwards}#film .wait[hidden]{display:none}@keyframes wait{to{transform:rotate(1turn)}}@keyframes come{to{opacity:1}}
 /* what plugs into Gregory */
 #film .net{position:absolute;inset:0;z-index:2;pointer-events:none}.wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.wires path{fill:none;stroke-linecap:round;opacity:0}.wires .w{stroke:rgba(255,255,255,.80);stroke-width:2}.wires .p{stroke:#4fe0a8;stroke-width:4;filter:drop-shadow(0 0 5px rgba(52,192,139,.9))}
 #film .dot{fill:var(--dot)}
